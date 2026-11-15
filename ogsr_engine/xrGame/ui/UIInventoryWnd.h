@@ -16,6 +16,7 @@ class CInventory;
 
 //#+#del
 #include "Container.h"
+#include "SCUIViewItem.h"
 
 class CArtefact;
 class CUI3tButton;
@@ -186,4 +187,9 @@ public:
 //#+# del
 public:
     CUIItemContainerInfo* m_test_wnd = nullptr;
+    void HideEquipSlots(bool state);
+    CUIInventoryWnd* GetCUIInventory() { return this; };
+
+
+    void ShowSellWindow();
 };

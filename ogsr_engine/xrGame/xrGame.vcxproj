@@ -241,6 +241,7 @@
     <ClInclude Include="CSpotManager.h" />
     <ClInclude Include="HUDIcons.h" />
     <ClInclude Include="resource.h" />
+    <ClInclude Include="SCUIViewItem.h" />
     <ClInclude Include="SC_UI.h" />
     <ClInclude Include="Container.h" />
     <ClInclude Include="embedded_editor\embedded_editor_debug_rt.h" />
@@ -1507,6 +1508,7 @@
     <ClCompile Include="CSpot.cpp" />
     <ClCompile Include="CSpotManager.cpp" />
     <ClCompile Include="HUDIcons.cpp" />
+    <ClCompile Include="SCUIViewItem.cpp" />
     <ClCompile Include="SC_UI.cpp" />
     <ClCompile Include="Container.cpp" />
     <ClCompile Include="embedded_editor\embedded_editor_debug_rt.cpp" />

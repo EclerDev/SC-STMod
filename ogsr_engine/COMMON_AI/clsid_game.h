@@ -133,6 +133,8 @@ constexpr auto CLSID_OBJECT_PHYSIC = MK_CLSID('O', '_', 'P', 'H', 'Y', 'S', 'I',
 constexpr auto CLSID_PHYSICS_DESTROYABLE = MK_CLSID('P', '_', 'D', 'S', 'T', 'R', 'B', 'L');
 constexpr auto CLSID_INVENTORY_BOX = MK_CLSID('O', '_', 'I', 'N', 'V', 'B', 'O', 'X');
 constexpr auto CLSID_CONTAINER = MK_CLSID('O', '_', 'C', 'O', 'N', 'T', 'N', 'R');
+//#+#
+constexpr auto CLSID_SC_CONTAINER = MK_CLSID('O', '_', 'A', 'R', 'T', 'C', 'O', 'N');
 
 // Zones
 constexpr auto CLSID_ZONE = MK_CLSID('Z', '_', 'Z', 'O', 'N', 'E', ' ', ' ');

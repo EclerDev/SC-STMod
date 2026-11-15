@@ -150,6 +150,7 @@ void CInventoryItem::Load(LPCSTR section)
     LoadSCParams(section, pSettings);
 }
 
+//#+#
 void CInventoryItem::LoadSCParams(LPCSTR section, CInifile* ini)
 {
     if (ini->line_exist(section, "item_rank"))

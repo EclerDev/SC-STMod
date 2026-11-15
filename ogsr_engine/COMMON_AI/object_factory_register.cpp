@@ -347,4 +347,6 @@ void CObjectFactory::register_classes()
 
     ADD(CInventoryBox, CSE_InventoryBox, CLSID_INVENTORY_BOX, "inventory_box");
     ADD(CInventoryContainer, CSE_InventoryContainer, CLSID_CONTAINER, "inventory_container");
+    //#+#
+    ADD(CSCArtefactContainer, CSE_InventoryBox, CLSID_SC_CONTAINER, "sc_art_container");
 }

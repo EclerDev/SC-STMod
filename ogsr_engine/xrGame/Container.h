@@ -8,36 +8,22 @@
 #include "ui/UIScrollView.h"
 #include "physic_item.h"
 #include "SC_UI.h"
-#include <sstream>
-#include <iomanip>
-#include <xrstring.h>
 
-template <typename T>
-shared_str ValueToString(const T& value)
+#include "InventoryBox.h"
+#include "inventory_item.h"
+#include "inventory_item_object.h"
+
+
+enum eContainerType
 {
-    std::ostringstream stream;
-
-    if constexpr (std::is_floating_point_v<T>)
-        stream << std::setprecision(6) << std::defaultfloat;
-
-    stream << value;
-
-    return shared_str(stream.str().c_str());
-}
-
-
-// Отвечает за хранение артефактов
-class CSCContainerCont
-{
-private:
-public:
-    xr_vector<CArtefact*> m_arts;
-    int GetSize() { return m_arts.size(); }
-    void AddArtefact(CArtefact* art) { m_arts.push_back(art); }
-    void RemoveArtefact(CArtefact* art) {};
-    void RemoveAllArtefact() { m_arts.clear(); }
+    eCompactCont,
+    eStandartCont,
+    eVmestCont,
+    eBigCont,
+    eLightBag,
+    eStandBag,
+    eHeavyBag
 };
-
 
 
 class CSCItemContainer : public CInventoryItem
@@ -61,12 +47,6 @@ public:
 
     virtual void OnH_B_Independent(bool just_before_destroy);
     virtual void UseBy(CEntityAlive* npc) {};
-
-protected:
-    // CSCContainerCont* m_arts;
-    // CUIItemContainer* main_ui;
-    // CUIItemContainerInfo* item_frame_info_ui;
-    // CUIItemSmallInfo* item_small_frame_info_ui;
 
 protected:
     int m_afSlots;
@@ -133,131 +113,28 @@ public:
 };
 
 
-
-
-// Большой фрейм с полной информацией об предмете и его характектеристиках
-class CUIItemContainerInfo : public CUIDialogWnd
+class CSCArtefactContainer : public CContainerItemObject, public IInventoryBox
 {
 private:
-    typedef CUIDialogWnd inherited;
+    typedef CContainerItemObject inherited;
+    typedef IInventoryBox inherited2;
 
 public:
-    CUIItemContainerInfo();
-    virtual ~CUIItemContainerInfo();
-
-    virtual void Init();
-
-    void SetCommonInfo(CSCItemContainer* item);
-    void ClearCommonInfo();
-
-    void SetContainerInfo(CSCItemContainer* item);
-    void ClearContainerInfo();
-
-    void SetInfectionInfo(CSCItemContainer* item);
-    void ClearInfectionInfo();
-
-    void SetFinalCharInfo(CSCItemContainer* item);
-    void ClearFinalCharInfo();
-
-
-   // virtual void SendMessage(CUIWindow* pWnd, u16 msg, void* pData) {};
-   // virtual bool OnMouse(float x, float y, EUIMessages mouse_action) {};
-    //virtual bool Onkeyboard(int dik, EUIMessages keyboard_action) {};
-
-    //virtual void Update() override {};
-    virtual void Draw() override;
-
-    virtual void Show(CSCItemContainer* item);
-    virtual void Hide() override;
-
-
-
-protected:
-    //#+# Пока инитим чисто в тупую статики
-    CUIStatic UI_back;
-    CUIStatic UI_item_name;
-
-    CUIScrollView* m_stats_scroll = nullptr;
-    CUIStatic m_stats_scroll_back;
-
-    CUIItemInfoMainGroup UI_main_group;
-    //CUIItemInfoCommonGroup* UI_common_info_group = nullptr;
-
-    CUIWindow UI_small_char_info;
-
-    CSCContainerCont* m_arts = nullptr;
-    //CSCItemContainer* m_container = nullptr;
-    CActor* owner = nullptr;
-
-protected:
-    bool m_need_reinit;
-    bool m_need_update_scroll;
-    void ClearAllInfo() {};
-
-    bool OnButtonClick(CUI3tButton* btn) {};
-    bool OnStaticFocus(CUIStatic* pStatic) {};
-    bool OnStaticFocusLost(CUIStatic* pStatic) {};
-
-
-    void PrepareSmallCharInfo() {};
-
-    void ShowCharInfo() { UI_small_char_info.Show(true); }
-    void HideCharInfo() { UI_small_char_info.Show(false); }
-};
-
-
-// Маленький фрейм, который высвечивается при наведении на предмет. Оба классса бы потом вынести отсюда, потому что они нужны будут везде
-//class CUIItemSmallInfo;
-
-// Отвечает за уи контейнера
-/* class CUIItemContainer : public CUIDialogWnd
-{
-private:
-    typedef CUIDialogWnd inherited;
-
-public:
-    CUIItemContainer();
-    virtual ~CUIItemContainer();
-
-    virtual void Init();
-
-    virtual bool StopAnyMove();
-
-    virtual void SendMessage(CUIWindow* pwnd, s16 msg, void* pData);
-    virtual bool OnMouse(float x, float y, EUIMessages mouse_action);
-    virtual bool OnKeyboard(int dik, EUIMessages keyboard_action);
-
-    virtual void Update();
-    virtual void Draw();
-
-    virtual void Show();
-    virtual void Hide();
-
-    void HideSlotHighlight();
-    void ShowSlotHighlight();
-
-    void HideInventoryArts();
-    void ShowInventoryArts();
-
-protected:
-    enum eContainerSound
+    virtual void OnEvent(NET_Packet& P, u16 type)
     {
+        inherited::OnEvent(P, type);
+        ProcessEvent(smart_cast<CGameObject*>(this), P, type);
+    }
 
-    };
+    virtual BOOL net_Spawn(CSE_Abstract* DC)
+    {
+        inherited::net_Spawn(DC);
+        inherited::setVisible(TRUE);
+        inherited::setEnabled(TRUE);
+        return TRUE;
+    }
 
-
-    void PlaySnd(eContainerSound a);
+    virtual CGameObject& object() { return *smart_cast<CGameObject*>(this); }
 };
-*/
 
-enum eContainerType
-{
-    eCompactCont,
-    eStandartCont,
-    eVmestCont,
-    eBigCont,
-    eLightBag,
-    eStandBag,
-    eHeavyBag
-};
 

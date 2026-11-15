@@ -345,3 +345,23 @@ bool CUIInventoryWnd::DropItem(PIItem itm, CUIDragDropListEx* lst)
 
     return true;
 }
+
+
+void CUIInventoryWnd::HideEquipSlots(bool state)
+{
+    m_pUIBeltList->Show(state);
+    m_pUIPistolList->Show(state);
+    m_pUIAutomaticList->Show(state);
+    m_pUIOutfitList->Show(state);
+    if (m_pUIKnifeList)
+        m_pUIKnifeList->Show(state);
+
+    if (m_pUIHelmetList)
+        m_pUIHelmetList->Show(state);
+
+    if (m_pUINightVisionList)
+        m_pUINightVisionList->Show(state);
+
+    if (m_pUIDetectorList)
+        m_pUIDetectorList->Show(state);
+}

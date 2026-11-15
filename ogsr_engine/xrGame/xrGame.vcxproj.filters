@@ -2119,6 +2119,9 @@
     <Filter Include="AI\AScript\ScriptClasses\UI\Common\HUDIcons">
       <UniqueIdentifier>{7b55b4ad-5d38-47f9-bff2-764cf44017f5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="AI\AScript\ScriptClasses\UI\Common\SC_Ui\SC_UI_VIEW_ITEM">
+      <UniqueIdentifier>{9abcba07-dedb-4011-a3e8-9efdbd217672}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="mt_config.h">
@@ -6102,6 +6105,9 @@
     <ClInclude Include="HUDIcons.h">
       <Filter>AI\AScript\ScriptClasses\UI\Common\HUDIcons</Filter>
     </ClInclude>
+    <ClInclude Include="SCUIViewItem.h">
+      <Filter>AI\AScript\ScriptClasses\UI\Common\SC_Ui\SC_UI_VIEW_ITEM</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="damage_manager.cpp">
@@ -8936,6 +8942,9 @@
     </ClCompile>
     <ClCompile Include="HUDIcons.cpp">
       <Filter>AI\AScript\ScriptClasses\UI\Common\HUDIcons</Filter>
+    </ClCompile>
+    <ClCompile Include="SCUIViewItem.cpp">
+      <Filter>AI\AScript\ScriptClasses\UI\Common\SC_Ui\SC_UI_VIEW_ITEM</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
