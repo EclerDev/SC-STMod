@@ -6108,6 +6108,9 @@
     <ClInclude Include="SCUIViewItem.h">
       <Filter>AI\AScript\ScriptClasses\UI\Common\SC_Ui\SC_UI_VIEW_ITEM</Filter>
     </ClInclude>
+    <ClInclude Include="SSCArtefactInfo.h">
+      <Filter>Core\Client\Objects\items &amp; weapons\Containers</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="damage_manager.cpp">

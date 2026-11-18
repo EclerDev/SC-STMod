@@ -313,6 +313,7 @@
     <ClInclude Include="script_rq_result.h" />
     <ClInclude Include="script_vars_storage.h" />
     <ClInclude Include="SimpleDetectorSHOC.h" />
+    <ClInclude Include="SSCArtefactInfo.h" />
     <ClInclude Include="steering_behaviour.h" />
     <ClInclude Include="steering_behaviour_alignment.h" />
     <ClInclude Include="steering_behaviour_base.h" />

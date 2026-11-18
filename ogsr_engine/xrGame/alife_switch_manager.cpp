@@ -108,6 +108,7 @@ void CALifeSwitchManager::remove_online(CSE_ALifeDynamicObject* object, bool upd
     STOP_PROFILE
 }
 
+
 void CALifeSwitchManager::switch_online(CSE_ALifeDynamicObject* object)
 {
     START_PROFILE("ALife/switch/switch_online")

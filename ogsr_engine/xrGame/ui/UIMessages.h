@@ -129,7 +129,15 @@ enum EUIMessages : s16
     MAP_REMOVE_SPOT_ACT,
     MAP_CHANGE_SPOT_HINT_ACT,
 
-    // #+# del
+    // #+# del кнопка осмотра предмета в инвентаре
     INVENOTRY_LOOK_OBJECT,
+
+    //#+# CUIContainerInfo
+    CONTAINER_INFO_ART_CELL_CLICK,
+    CONTAINER_INFO_ART_CELL_FOCUS,
+    CONTAINER_INFO_ART_CELL_UP_BTN_CLICK,
+    CONTAINER_INFO_OFFER_CELL_CLICK,
+    CONTAINER_INFO_OFFER_CELL_FOCUS
+
 
 };

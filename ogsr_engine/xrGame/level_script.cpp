@@ -37,7 +37,6 @@
 #include "LevelDebugScript.h"
 //#+#
 #include "MetalDetector.h"
-#include "ui/UIInventoryWnd.h"
 #include "UIGameSP.h"
 
 using namespace luabind;
@@ -107,18 +106,6 @@ CScriptGameObject* get_object_by_name(LPCSTR name)
 void add_metal_spot(const Fvector& pos) { g_metal_spots.AddSpot(pos); }
 void remove_metal_spot(const Fvector& pos) { g_metal_spots.RemoveSpot(pos); }
 void clear_metal_spots() { g_metal_spots.ClearSpots(); }
-
-void ShowSellWindow()
-{ 
-    CUIGameSP* pGameSP = smart_cast<CUIGameSP*>(HUD().GetUI()->UIGame());
-    if (!pGameSP)
-        return;
-
-    pGameSP->InventoryMenu->ShowSellWindow();
-
-}
-
-
 //e#+#
 
 
@@ -1203,9 +1190,6 @@ void CLevel::script_register(lua_State* L)
            def("shader_set_custom_param_vector", &shader_set_custom_param_vector),
            def("shader_get_custom_param_vector", &shader_get_custom_param_vector),
            def("shader_set_custom_param", &shader_set_custom_param),
-           def("shader_get_custom_param", &shader_get_custom_param, pure_out_value<2>() + pure_out_value<3>() + pure_out_value<4>() + pure_out_value<5>()),
-
-        //#+#
-               def("show_sc_sell_window", &ShowSellWindow)
+           def("shader_get_custom_param", &shader_get_custom_param, pure_out_value<2>() + pure_out_value<3>() + pure_out_value<4>() + pure_out_value<5>())
    )];
 }

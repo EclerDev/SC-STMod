@@ -289,9 +289,22 @@ public:
     };
 };
 
+
 // KRodin: Закомментировал, попытка предотвратить повторную регистрацию cse_alife_item в луабинде.
 // По идее, оно и не нужно, ведь у класса CSE_InventoryContainer нету метода ::script_register()
 // add_to_type_list(CSE_InventoryContainer)
 //#define script_type_list save_type_list(CSE_InventoryContainer)
 
+#include "SSCArtefactInfo.h"
+//#+# del mb
+class CSE_SC_ArtContainer : public CSE_ALifeItem
+{
+
+public:
+    xr_vector<SArtefactInfo> m_artefacts;
+
+    virtual void STATE_Write(NET_Packet& P) override;
+
+    virtual void STATE_Read(NET_Packet& P, u16 size) override;
+};
 #pragma warning(pop)

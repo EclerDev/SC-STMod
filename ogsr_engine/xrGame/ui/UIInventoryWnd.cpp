@@ -76,26 +76,26 @@ void CUIInventoryWnd::Init()
     AttachChild(&UIMoneyWnd);
     xml_init.InitStatic(uiXml, "money_static", 0, &UIMoneyWnd);
 
-    AttachChild(&UIDescrWnd);
-    xml_init.InitStatic(uiXml, "descr_static", 0, &UIDescrWnd);
+    //AttachChild(&UIDescrWnd);
+    //xml_init.InitStatic(uiXml, "descr_static", 0, &UIDescrWnd);
 
-    UIDescrWnd.AttachChild(&UIItemInfo);
-    UIItemInfo.Init(0, 0, UIDescrWnd.GetWidth(), UIDescrWnd.GetHeight(), INVENTORY_ITEM_XML);
+   // UIDescrWnd.AttachChild(&UIItemInfo);
+    //UIItemInfo.Init(0, 0, UIDescrWnd.GetWidth(), UIDescrWnd.GetHeight(), INVENTORY_ITEM_XML);
 
     AttachChild(&UIPersonalWnd);
     xml_init.InitFrameWindow(uiXml, "character_frame_window", 0, &UIPersonalWnd);
 
-    AttachChild(&UIProgressBack);
-    xml_init.InitStatic(uiXml, "progress_background", 0, &UIProgressBack);
+    //AttachChild(&UIProgressBack);
+    //xml_init.InitStatic(uiXml, "progress_background", 0, &UIProgressBack);
 
-    UIProgressBack.AttachChild(&UIProgressBarHealth);
-    xml_init.InitProgressBar(uiXml, "progress_bar_health", 0, &UIProgressBarHealth);
+    //UIProgressBack.AttachChild(&UIProgressBarHealth);
+    //xml_init.InitProgressBar(uiXml, "progress_bar_health", 0, &UIProgressBarHealth);
 
-    UIProgressBack.AttachChild(&UIProgressBarPsyHealth);
-    xml_init.InitProgressBar(uiXml, "progress_bar_psy", 0, &UIProgressBarPsyHealth);
+    //UIProgressBack.AttachChild(&UIProgressBarPsyHealth);
+    //xml_init.InitProgressBar(uiXml, "progress_bar_psy", 0, &UIProgressBarPsyHealth);
 
-    UIProgressBack.AttachChild(&UIProgressBarRadiation);
-    xml_init.InitProgressBar(uiXml, "progress_bar_radiation", 0, &UIProgressBarRadiation);
+    //UIProgressBack.AttachChild(&UIProgressBarRadiation);
+   // xml_init.InitProgressBar(uiXml, "progress_bar_radiation", 0, &UIProgressBarRadiation);
 
     UIPersonalWnd.AttachChild(&UIStaticPersonal);
     xml_init.InitStatic(uiXml, "static_personal", 0, &UIStaticPersonal);
@@ -305,14 +305,14 @@ void CUIInventoryWnd::Update()
 
     if (pEntityAlive)
     {
-        float v = pEntityAlive->conditions().GetHealth() * 100.0f;
-        UIProgressBarHealth.SetProgressPos(v);
+       // float v = pEntityAlive->conditions().GetHealth() * 100.0f;
+       // UIProgressBarHealth.SetProgressPos(v);
 
-        v = pEntityAlive->conditions().GetPsyHealth() * 100.0f;
-        UIProgressBarPsyHealth.SetProgressPos(v);
+       // v = pEntityAlive->conditions().GetPsyHealth() * 100.0f;
+       // UIProgressBarPsyHealth.SetProgressPos(v);
 
-        v = pEntityAlive->conditions().GetRadiation() * 100.0f;
-        UIProgressBarRadiation.SetProgressPos(v);
+       // v = pEntityAlive->conditions().GetRadiation() * 100.0f;
+        //UIProgressBarRadiation.SetProgressPos(v);
 
         CInventoryOwner* pOurInvOwner = smart_cast<CInventoryOwner*>(pEntityAlive);
 
@@ -340,6 +340,8 @@ void CUIInventoryWnd::Show()
     InitInventory();
     inherited::Show();
 
+    //#+#
+    m_test_wnd->BringAllToTop();
 
     if (Core.Features.test(xrCore::Feature::more_hide_weapon))
         Actor()->SetWeaponHideState(INV_STATE_INV_WND, true);

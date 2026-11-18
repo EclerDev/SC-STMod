@@ -274,7 +274,7 @@ void CObjectFactory::register_classes()
     ADD(CBottleItem, CSE_ALifeItem, CLSID_IITEM_BOTTLE, "obj_bottle");
     ADD(CExplosiveItem, CSE_ALifeItemExplosive, CLSID_IITEM_EXPLOSIVE, "obj_explosive");
     //#+#
-    ADD(CContainerItemObject, CSE_ALifeItem, CLSID_IITEM_CONTAINER, "obj_container");
+    //ADD(CContainerItemObject, CSE_ALifeItem, CLSID_IITEM_CONTAINER, "obj_container");
 
     // Info Document
     ADD(CInfoDocument, CSE_ALifeItemDocument, CLSID_IITEM_DOCUMENT, "obj_document");
@@ -348,5 +348,5 @@ void CObjectFactory::register_classes()
     ADD(CInventoryBox, CSE_InventoryBox, CLSID_INVENTORY_BOX, "inventory_box");
     ADD(CInventoryContainer, CSE_InventoryContainer, CLSID_CONTAINER, "inventory_container");
     //#+#
-    ADD(CSCArtefactContainer, CSE_InventoryBox, CLSID_SC_CONTAINER, "sc_art_container");
+    ADD(CSCArtefactContainer, CSE_SC_ArtContainer, CLSID_SC_CONTAINER, "sc_art_container");
 }

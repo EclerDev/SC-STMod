@@ -146,7 +146,7 @@ void CInventoryItem::Load(LPCSTR section)
 
     m_need_brief_info = READ_IF_EXISTS(pSettings, r_bool, section, "show_brief_info", true);
 
-
+    //#+#
     LoadSCParams(section, pSettings);
 }
 

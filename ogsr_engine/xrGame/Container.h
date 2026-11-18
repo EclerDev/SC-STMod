@@ -8,10 +8,8 @@
 #include "ui/UIScrollView.h"
 #include "physic_item.h"
 #include "SC_UI.h"
+#include "SSCArtefactInfo.h"
 
-#include "InventoryBox.h"
-#include "inventory_item.h"
-#include "inventory_item_object.h"
 
 
 enum eContainerType
@@ -113,28 +111,34 @@ public:
 };
 
 
-class CSCArtefactContainer : public CContainerItemObject, public IInventoryBox
+
+
+
+class CSCArtefactContainer : public CContainerItemObject
 {
-private:
-    typedef CContainerItemObject inherited;
-    typedef IInventoryBox inherited2;
+    using inherited = CContainerItemObject;
 
 public:
-    virtual void OnEvent(NET_Packet& P, u16 type)
-    {
-        inherited::OnEvent(P, type);
-        ProcessEvent(smart_cast<CGameObject*>(this), P, type);
-    }
+    virtual BOOL net_Spawn(CSE_Abstract* DC);
+    virtual void net_Export(CSE_Abstract* DC);
 
-    virtual BOOL net_Spawn(CSE_Abstract* DC)
-    {
-        inherited::net_Spawn(DC);
-        inherited::setVisible(TRUE);
-        inherited::setEnabled(TRUE);
-        return TRUE;
-    }
+    virtual CGameObject* cast_game_object() override { return this; }
+    virtual CInventoryItem* cast_inventory_item() override { return this; }
 
-    virtual CGameObject& object() { return *smart_cast<CGameObject*>(this); }
+    bool PutItem(SArtefactInfo item);
+    bool RemoveItem(SArtefactInfo item);
+    u32 GetFreeSlot();
+    SArtefactInfo GetArtefactInfo(u32 index);
+    u32 GetSize() { return m_artefacts.size(); }
+    SArtefactInfo GetInfo(u32 index) { return m_artefacts[index]; }
+
+protected:
+    xr_vector<SArtefactInfo> m_artefacts;
 };
+
+
+
+
+
 
 

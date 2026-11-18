@@ -84,7 +84,7 @@ protected:
 
     CUIStatic UIBagWnd;
     CUIStatic UIMoneyWnd;
-    CUIStatic UIDescrWnd;
+    //CUIStatic UIDescrWnd;
     CUIFrameWindow UIPersonalWnd;
 
     CUI3tButton* UIExitButton;
@@ -125,18 +125,18 @@ protected:
     bool OnItemSelected(CUICellItem* itm);
     bool OnItemRButtonClick(CUICellItem* itm);
 
-    CUIStatic UIProgressBack;
-    CUIStatic UIProgressBack_rank;
-    CUIProgressBar UIProgressBarHealth;
-    CUIProgressBar UIProgressBarPsyHealth;
-    CUIProgressBar UIProgressBarRadiation;
-    CUIProgressBar UIProgressBarRank;
+    //CUIStatic UIProgressBack;
+    //CUIStatic UIProgressBack_rank;
+    //CUIProgressBar UIProgressBarHealth;
+   // CUIProgressBar UIProgressBarPsyHealth;
+   // CUIProgressBar UIProgressBarRadiation;
+   // CUIProgressBar UIProgressBarRank;
 
     CUIPropertiesBox UIPropertiesBox;
 
     //информация о персонаже
     CUIOutfitInfo UIOutfitInfo;
-    CUIItemInfo UIItemInfo;
+    //CUIItemInfo UIItemInfo;
 
     CInventory* m_pInv;
 

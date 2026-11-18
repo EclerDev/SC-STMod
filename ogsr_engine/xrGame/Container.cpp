@@ -17,10 +17,11 @@
 #include "Actor.h"
 #include "ActorCondition.h"
 #include "string_table.h"
-#include "InventoryContainer.h"
-
-
-
+#include "inventory_item.h"
+#include "inventory_item_object.h"
+#include "xrserver_objects_alife_items.h"
+#include "alife_simulator.h"
+#include "game_sv_single.h"
 
 
 CSCItemContainer::CSCItemContainer()
@@ -199,3 +200,86 @@ u32 CContainerItemObject::ef_weapon_type() const { return (0); }
 bool CContainerItemObject::Useful() const { return (CSCItemContainer::Useful()); }
 
 
+
+BOOL CSCArtefactContainer::net_Spawn(CSE_Abstract* DC)
+{
+    if (!inherited::net_Spawn(DC))
+        return FALSE;
+
+    auto container = smart_cast<CSE_SC_ArtContainer*>(DC);
+    VERIFY(container);
+
+    m_artefacts = container->m_artefacts;
+
+    setVisible(TRUE);
+    setEnabled(TRUE);
+
+    return TRUE;
+}
+
+void CSCArtefactContainer::net_Export(CSE_Abstract* E)
+{
+    inherited::net_Export(E);
+    auto container = smart_cast<CSE_SC_ArtContainer*>(E);
+    VERIFY(container);
+    
+    container->m_artefacts = m_artefacts;
+}
+
+bool CSCArtefactContainer::PutItem(SArtefactInfo art_info) 
+{ 
+    if (m_artefacts.size() >= m_afSlots)
+        return false;
+
+
+    SArtefactInfo info;
+    info.section = art_info.section;
+
+    m_artefacts.push_back(info);
+
+    auto obj = Level().Objects.net_Find(art_info.obj_id);
+
+
+    obj->getDestroy();
+    return true;
+}
+
+bool CSCArtefactContainer::RemoveItem(SArtefactInfo art_info)
+{
+    shared_str item_section = art_info.section;
+
+    for (auto it = m_artefacts.begin(); it != m_artefacts.end(); ++it)
+    {
+        if (it->section == item_section)
+        {
+            CActor* actor = Actor();
+            u32 lv_id = ai().level_graph().vertex_id(actor->Position());
+            u32 gv_id = ai().cross_table().vertex(lv_id).game_vertex_id();
+
+
+            auto tpGame = smart_cast<game_sv_Single*>(Level().Server->game);
+            tpGame->alife().spawn_item(it->section.c_str(), actor->Position(), lv_id, gv_id, actor->ID());
+
+
+            m_artefacts.erase(it);
+            return true;
+        }
+    }
+    return false;
+}
+
+SArtefactInfo CSCArtefactContainer::GetArtefactInfo(u32 index)
+{
+    return m_artefacts[index];
+}
+
+u32 CSCArtefactContainer::GetFreeSlot()
+{
+   // for (const auto& artefact : m_artefacts)
+   // {
+  //      //здесь добавим логику того, что занят слот или нет
+   //     return 1;
+   // }
+
+    return 0;
+}

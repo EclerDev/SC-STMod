@@ -826,3 +826,44 @@ void CSE_ALifeItemCustomOutfit::UPDATE_Write(NET_Packet& tNetPacket)
 }
 
 BOOL CSE_ALifeItemCustomOutfit::Net_Relevant() { return (true); }
+
+
+
+
+//#+#
+////////////////////////////////////////////////////////////////////////////
+// CSE_AlifeSCContainer
+////////////////////////////////////////////////////////////////////////////
+
+void CSE_SC_ArtContainer::STATE_Write(NET_Packet& P)
+{
+    CSE_ALifeItem::STATE_Write(P);
+
+    P.w_u32(m_artefacts.size());
+
+    for (const auto& artefact : m_artefacts)
+    {
+        P.w_stringZ(artefact.section.c_str());
+    }
+}
+
+void CSE_SC_ArtContainer::STATE_Read(NET_Packet& P, u16 size)
+{
+    CSE_ALifeItem::STATE_Read(P, size);
+
+    m_artefacts.clear();
+
+    u32 count = P.r_u32();
+    m_artefacts.reserve(count);
+
+    for (u32 i = 0; i < count; ++i)
+    {
+        string256 section;
+        P.r_stringZ(section);
+
+        SArtefactInfo info;
+        info.section = section;
+
+        m_artefacts.push_back(info);
+    }
+}
