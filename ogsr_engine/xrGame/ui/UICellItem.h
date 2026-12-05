@@ -8,6 +8,17 @@ class CUIDragDropListEx;
 class CUICellItem;
 class CUIProgressBar;
 
+
+//#=#
+enum eCellType : u8
+{
+    eCellTypeNone,
+    eCellTypeBlock,
+    eCellTypeItem,
+    eCellTypeFake
+};
+
+
 class CUICellItem : public CUIStatic
 {
 private:
@@ -22,9 +33,18 @@ protected:
     int m_accelerator;
 
     CUIProgressBar* m_pConditionState;
+    //#+#
+    CUIStatic m_weight_text;
+
     bool m_condition_auto_width;
     CUIStatic* m_text;
     void init();
+    //Не совсем понимаю нахуя оно так названо то в целом. Мб потом уберу и переиминую, просто сейчас не знаю нужны ли мне эти фишки
+    void also_init();
+
+
+    //#+#
+    u8 m_cell_type = eCellTypeNone;
 
 public:
     CUICellItem();
@@ -35,6 +55,7 @@ public:
     virtual void Draw();
     virtual void Update();
     virtual void UpdateItemText();
+    virtual void UpdateWeightText();
 
     virtual void OnAfterChild(CUIDragDropListEx* parent_list){};
 
@@ -49,6 +70,10 @@ public:
     IC int GetAccelerator() const { return m_accelerator; };
 
     virtual CUIDragItem* CreateDragItem();
+
+    //#+#
+    u8 GetCellType() { return m_cell_type;};
+    void SetCellType(u8 type) { m_cell_type = type; };
 
     CUIDragDropListEx* OwnerList() { return m_pParentList; }
     static CUICellItem* m_mouse_selected_item;

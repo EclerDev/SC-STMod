@@ -261,7 +261,7 @@ void CUIItemContainerInfo::ClearCommonInfo()
     CUIWindow* wnd = UI_main_group.GetGroup(EItemInfoCommonGroup);
     if (!wnd)
     {
-        Msg("CUIItemContainerInfo::ClearCommonInfo: common group is nullptr");
+        //Msg("CUIItemContainerInfo::ClearCommonInfo: common group is nullptr");
         return;
     }
 
@@ -357,7 +357,7 @@ void CUIItemContainerInfo::ClearContainerInfo()
     CUIWindow* wnd = UI_main_group.GetGroup(EItemInfoContainerGroup);
     if (!wnd)
     {
-        Msg("CUIItemContainerInfo::ClearContainerInfo: container group is nullptr");
+        //Msg("CUIItemContainerInfo::ClearContainerInfo: container group is nullptr");
         return;
     }
 
@@ -418,7 +418,7 @@ void CUIItemContainerInfo::ClearInfectionInfo()
     CUIWindow* wnd = UI_main_group.GetGroup(EItemInfoContainerInfectionGroup);
     if (!wnd)
     {
-        Msg("CUIItemContainerInfo::ClearInfectionDefence: infection group is nullptr");
+        //Msg("CUIItemContainerInfo::ClearInfectionDefence: infection group is nullptr");
         return;
     }
     CUIItemInfoGroup* group = smart_cast<CUIItemInfoGroup*>(wnd);
@@ -484,7 +484,7 @@ void CUIItemContainerInfo::ClearFinalCharInfo()
     CUIWindow* wnd = UI_main_group.GetGroup(EItemInfoContainerCharGroup);
     if (!wnd)
     {
-        Msg("CUIItemContainerInfo::ClearFinalChar: char group is nullptr");
+        //Msg("CUIItemContainerInfo::ClearFinalChar: char group is nullptr");
         return;
     }
     CUIItemInfoGroup* group = smart_cast<CUIItemInfoGroup*>(wnd);
@@ -557,7 +557,7 @@ void CUIItemContainerInfo::ClearArtefactInfo()
     CUIWindow* wnd = UI_main_group.GetGroup(EItemInfoArtefactGroup);
     if (!wnd)
     {
-        Msg("CUIItemContainerInfo::ClearArtefactInfo: artefact group is nullptr");
+        //Msg("CUIItemContainerInfo::ClearArtefactInfo: artefact group is nullptr");
         return;
     }
     CUIItemInfoGroup* group = smart_cast<CUIItemInfoGroup*>(wnd);

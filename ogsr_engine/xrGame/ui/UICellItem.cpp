@@ -29,6 +29,8 @@ CUICellItem::CUICellItem()
         m_condition_auto_width = false;
         init();
     }
+    //#+#
+    also_init();
     m_selected = false;
     m_select_armament = false;
     m_select_equipped = false;
@@ -37,6 +39,7 @@ CUICellItem::CUICellItem()
 
 CUICellItem::~CUICellItem()
 {
+    m_cell_type = eCellTypeNone;
     delete_data(m_childs);
 }
 
@@ -129,6 +132,7 @@ void CUICellItem::PushChild(CUICellItem* c)
 
     m_childs.push_back(c);
     UpdateItemText();
+    UpdateWeightText();
 }
 
 CUICellItem* CUICellItem::PopChild()
@@ -138,6 +142,7 @@ CUICellItem* CUICellItem::PopChild()
     std::swap(itm->m_pData, m_pData);
 
     UpdateItemText();
+    UpdateWeightText();
 
     R_ASSERT(itm->ChildsCount() == 0);
     R_ASSERT(!itm->GetParent());
@@ -173,9 +178,28 @@ void CUICellItem::UpdateItemText()
         if (ChildsCount())
             sprintf_s(str, "x%d", ChildsCount() + 1);
         else
-            sprintf_s(str, "");
+            sprintf_s(str, "");  
 
         SetText(str);
+    }
+}
+
+void CUICellItem::UpdateWeightText()
+{
+    auto piitem = static_cast<CInventoryItem*>(this->m_pData);
+    if (piitem && piitem->Weight() > 0.01f)
+    {
+        string32 weight_str;
+        sprintf_s(weight_str, "%.2f kg", float(ChildsCount() * piitem->Weight()));
+        m_weight_text.SetText(weight_str);
+        m_weight_text.Show(true);
+
+        m_weight_text.SetWndPos(3.f, this->GetWndSize().y - 2.f);
+    }
+    else
+    {
+        m_weight_text.SetText("");
+        m_weight_text.Show(false);
     }
 }
 
@@ -202,6 +226,19 @@ void CUICellItem::init()
     CUIXmlInit::InitProgressBar(uiXml, "condition_progess_bar", 0, m_pConditionState);
     m_pConditionState->Show(true);
 }
+
+void CUICellItem::also_init()
+{ 
+    static CUIXml uixml;
+    bool xml_result = uixml.Init(CONFIG_PATH, UI_PATH, "inventory_new_16.xml");
+    R_ASSERT3(xml_result, "file parsing error ", uixml.m_xml_file_name);
+
+    // #+#
+    AttachChild(&m_weight_text);
+    CUIXmlInit::InitStatic(uixml, "cell_weight_text", 0, &m_weight_text);
+    m_weight_text.Show(false);
+}
+
 
 void CUICellItem::UpdateConditionProgressBar()
 {
