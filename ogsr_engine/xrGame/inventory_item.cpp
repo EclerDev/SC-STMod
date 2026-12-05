@@ -58,6 +58,9 @@ CInventoryItem::CInventoryItem()
     loaded_belt_index = (u8)(-1);
     m_highlight_equipped = false;
     m_always_ungroupable = false;
+
+    //#+#
+    m_ItemRank = "jimmy";
 }
 
 CInventoryItem::~CInventoryItem()
@@ -583,7 +586,8 @@ bool CInventoryItem::CanTrade() const
     if (m_pCurrentInventory)
         res = inventory_owner().AllowItemToTrade(this, m_eItemPlace);
 
-    return (res && m_flags.test(FCanTrade) && !IsQuestItem());
+    //#+#
+    return (res && m_flags.test(FCanTrade)); //&& !IsQuestItem());
 }
 
 int CInventoryItem::GetGridWidth() const { return (int)m_icon_params.grid_width; }

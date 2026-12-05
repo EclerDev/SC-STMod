@@ -19,18 +19,6 @@
 #include "InventoryBox.h"
 #include "inventory_item_object.h"
 
-template <typename T>
-shared_str ValueToString(const T& value)
-{
-    std::ostringstream stream;
-
-    if constexpr (std::is_floating_point_v<T>)
-        stream << std::setprecision(6) << std::defaultfloat;
-
-    stream << value;
-
-    return shared_str(stream.str().c_str());
-}
 
 // Отвечает за единичную ячейки в уи контейнера
 class CUIItemContainerArtCell : public CUIWindow, public CUIWndCallback
@@ -44,10 +32,10 @@ public:
 
     virtual void Init();
 
-    void SetArtefact(SArtefactInfo info);
+    void SetArtefact(const SArtefactInfo& info);
     void RemoveArtefact();
-    SArtefactInfo* GetArtefact() { return m_item_info; }
-    bool HasItem() { return m_item_info != nullptr; }
+    SArtefactInfo* GetArtefact() { return m_has_item ? &m_item_info : nullptr; }
+    bool HasItem() { return m_has_item; }
 
     virtual void SendMessage(CUIWindow* pWnd, s16 msg, void* pData);
     void SetCornerColor(u32 color) { UI_corner.SetColor(color); }
@@ -59,6 +47,9 @@ public:
     void OnMainButton(CUIWindow* w, void* d);
     void OnUpButton(CUIWindow* w, void* d);
 
+    void OnCellFocus(CUIWindow* w, void* d);
+    void OnCellFocusLost(CUIWindow* w, void* d);
+
 protected:
     CUIStatic UI_back;
     CUIStatic UI_corner;
@@ -68,7 +59,8 @@ protected:
     CUIButton UI_main_btn;
     CUIButton UI_up_btn;
 
-    SArtefactInfo* m_item_info = nullptr;
+    SArtefactInfo m_item_info;
+    bool m_has_item = false;
 };
 
 
@@ -88,11 +80,14 @@ public:
 
     void SetNullCell();
 
-    void PrepareCell(SArtefactInfo info);
-    SArtefactInfo* GetArtefact() { return m_item_info; }
-    bool HasItem() { return m_item_info != nullptr; }
+    void PrepareCell(const SArtefactInfo& info);
+    SArtefactInfo* GetArtefact() { return m_has_item ? &m_item_info : nullptr; }
+    bool HasItem() { return m_has_item; }
 
     void OnBtn(CUIWindow* w, void* d);
+
+    void OnCellFocus(CUIWindow* w, void* d);
+    void OnCellFocusLost(CUIWindow* w, void* d);
 
 protected:
     CUIStatic UI_back;
@@ -102,7 +97,8 @@ protected:
 
     CUIButton UI_btn;
 
-    SArtefactInfo* m_item_info = nullptr;
+    SArtefactInfo m_item_info;
+    bool m_has_item = false;
 };
 
 // Большой фрейм с полной информацией об предмете и его характектеристиках
@@ -116,6 +112,7 @@ public:
     virtual ~CUIItemContainerInfo();
 
     virtual void Init();
+    void ReinitInfo();
 
     void SetCommonInfo(CSCArtefactContainer* item);
     void ClearCommonInfo();
@@ -128,6 +125,9 @@ public:
 
     void SetFinalCharInfo(CSCArtefactContainer* item);
     void ClearFinalCharInfo();
+
+    void SetArtefactInfo(CSCArtefactContainer* item);
+    void ClearArtefactInfo();
 
     void SetArtCells(CSCArtefactContainer* item);
     void ClearArtCells();
@@ -190,58 +190,4 @@ private:
 
     bool m_is_offer_cells_show = false;
 
-};
-
-
-// Маленький фрейм, который высвечивается при наведении на предмет. Оба классса бы потом вынести отсюда, потому что они нужны будут везде
-/*
-class CUIItemSmallInfo : public CUIWindow
-{
-private:
-    typedef CUIWindow inherited;
-
-public:
-    CUIItemSmallInfo();
-    virtual ~CUIItemSmallInfo();
-
-    void Init();
-    virtual void Update() override;
-    virtual void Draw() override;
-    virtual void Show(PIItem* item);
-    virtual void Hide();
-
-protected:
-    CUIStatic UI_back;
-    CUIStatic UI_
-};
-*/
-
-
-
-
-
-
-class CUIitemContainerCellStruct
-{
-public:
-    void AddElement(CArtefact* item);
-    void GetElement();
-    void ClearElement();
-    void AddNullElement(); // пустая ячейка, которая отвечает за снятие артефакта, если такой есть в слоте. Если в слоте нет ничего, то и элемента этого нет
-    void Clear();
-
-
-    //Пока надо подумать как реализовать
-    void HideNullElement();
-    void ShowNullElement();
-
-    void SortElements();
-
-protected:
-    u8 m_iMax_row;
-    u8 m_iMax_row_elem;
-    u8 m_iNext_row;
-    u8 m_iNext_line;
-
-    xr_vector<CUIitemContainerCellOffer*> m_elements;
 };

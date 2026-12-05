@@ -108,6 +108,10 @@ enum ECallbackType
     eOnActorJump,
     eOnActorBoltThrow,
 
+
+    //#+#
+    eOnActorCleanSpot,
+
     eDummy = u32(-1),
 };
 };

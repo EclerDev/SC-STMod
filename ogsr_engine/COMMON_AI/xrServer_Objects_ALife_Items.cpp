@@ -844,6 +844,9 @@ void CSE_SC_ArtContainer::STATE_Write(NET_Packet& P)
     for (const auto& artefact : m_artefacts)
     {
         P.w_stringZ(artefact.section.c_str());
+        P.w_float(artefact.artefact_power);
+        P.w_float(artefact.artefact_cond);
+        P.w_u8(artefact.artefact_upgrade);
     }
 }
 
@@ -863,6 +866,9 @@ void CSE_SC_ArtContainer::STATE_Read(NET_Packet& P, u16 size)
 
         SArtefactInfo info;
         info.section = section;
+        info.artefact_power = P.r_float();
+        info.artefact_cond = P.r_float();
+        info.artefact_upgrade = P.r_u8();
 
         m_artefacts.push_back(info);
     }

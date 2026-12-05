@@ -242,6 +242,7 @@
     <ClInclude Include="HUDIcons.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="SCUIViewItem.h" />
+    <ClInclude Include="SC_Objects_space.h" />
     <ClInclude Include="SC_UI.h" />
     <ClInclude Include="Container.h" />
     <ClInclude Include="embedded_editor\embedded_editor_debug_rt.h" />
@@ -312,6 +313,8 @@
     <ClInclude Include="script_game_object_impl.h" />
     <ClInclude Include="script_rq_result.h" />
     <ClInclude Include="script_vars_storage.h" />
+    <ClInclude Include="SC_UI_SmallInfoBox.h" />
+    <ClInclude Include="SC_UI_Utils.h" />
     <ClInclude Include="SimpleDetectorSHOC.h" />
     <ClInclude Include="SSCArtefactInfo.h" />
     <ClInclude Include="steering_behaviour.h" />
@@ -1563,6 +1566,7 @@
     <ClCompile Include="hit_memory_manager.cpp" />
     <ClCompile Include="script_rq_result.cpp" />
     <ClCompile Include="script_vars_storage.cpp" />
+    <ClCompile Include="SC_UI_SmallInfoBox.cpp" />
     <ClCompile Include="SimpleDetectorSHOC.cpp" />
     <ClCompile Include="sound_memory_manager.cpp" />
     <ClCompile Include="steering_behaviour.cpp" />

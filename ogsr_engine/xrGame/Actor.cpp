@@ -1377,8 +1377,8 @@ void CActor::OnItemSlot(CInventoryItem* inventory_item, EItemPlace previous_plac
 
 void CActor::UpdateArtefactPanel()
 {
-    if (auto* art_pan = HUD().GetUI()->UIMainIngameWnd->m_artefactPanel)
-        art_pan->InitIcons(inventory().m_belt);
+    //if (auto* art_pan = HUD().GetUI()->UIMainIngameWnd->m_artefactPanel)
+       // art_pan->InitIcons(inventory().m_belt);
 }
 
 void CActor::ApplyArtefactEffects(ActorRestoreParams& r, CArtefact* artefact)

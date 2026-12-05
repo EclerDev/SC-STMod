@@ -299,12 +299,12 @@ public:
 //#+# del mb
 class CSE_SC_ArtContainer : public CSE_ALifeItem
 {
-
 public:
+    CSE_SC_ArtContainer(LPCSTR caSection) : CSE_ALifeItem(caSection) {}
+
     xr_vector<SArtefactInfo> m_artefacts;
 
     virtual void STATE_Write(NET_Packet& P) override;
-
     virtual void STATE_Read(NET_Packet& P, u16 size) override;
 };
 #pragma warning(pop)

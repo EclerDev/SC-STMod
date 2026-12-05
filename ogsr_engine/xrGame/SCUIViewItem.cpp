@@ -19,19 +19,12 @@
 #include "ui/UIWindow.h"
 #include "Inventory.h"
 #include "ui/UIButton.h"
+#include "SC_UI_Utils.h"
+#include "ui/UIInventoryWnd.h"
 
 #define ITEM_BIG_INFO "ui_sc_test_wnd.xml"
 #define UI_CONTAINER_CELL_1 "ui_sc_item_art_cell.xml"
 #define UI_CONTAINER_CELL_2 "ui_sc_item_art_cell_2.xml"
-
-LPCSTR _imm_infection_name[] = {"radiation_infection", "biological_infection", "psi_infection", "temperature_infection", "cold_infection"};
-
-LPCSTR _imm_char_names[] = {
-    "char_jivuchest",           "char_temperature",   "char_gorenie",           "char_blast_defence", "char_power",          "char_weight",         "char_bio_v",
-    "char_psi_defence",         "char_react_on_elec", "char_health_v",          "char_power_v",       "char_bullet_defence", "char_wound_v",        "char_wound_defence",
-    "char_radiation_v",         "char_run_speed",     "char_move_speed",        "char_fire_defence",  "char_recoil",         "char_mutant_defence", "char_react_on_mutant",
-    "char_electro_defence",     "char_heal_power",    "char_bio_defence",       "char_react_on_chem", "char_stoykost",       "char_perioud_heal",   "char_react_on_fire",
-    "char_temperature_defence", "char_psi_defence",   "char_radiation_defence", "char_pokachivanie"};
 
 CUIItemContainerInfo::CUIItemContainerInfo()
 {
@@ -82,49 +75,70 @@ void CUIItemContainerInfo::Init()
     xml_init.InitScrollView(uiXml, "stats_scroll", 0, m_stats_scroll);
 
     // Общая информация об предмете
-    auto* common_group = xr_new<CUIItemInfoCommonGroup>();
-    common_group->Init(uiXml, "common_group", 0);
-    common_group->SetAutoDelete(true);
+    //auto* common_group = xr_new<CUIItemInfoGroup>();
+    //common_group->Init(uiXml, "common_group", 0);
+    //common_group->SetAutoDelete(true);
 
-    UI_main_group.AddGroup(EItemInfoCommonGroup, common_group);
-    m_stats_scroll->AddWindow(common_group, true);
+    //UI_main_group.AddGroup(EItemInfoCommonGroup, common_group);
+    //m_stats_scroll->AddWindow(common_group, true);
 
-    common_group->AddRow(uiXml, "item_common_static", EItemInfoCommonRank, "rank", "newbie");
-    common_group->AddRow(uiXml, "item_common_static", EItemInfoCommonClass, "class", "Bag");
-    common_group->AddRow(uiXml, "item_common_static", EItemInfoCommonWeight, "weight", "1.0");
-    common_group->AddRow(uiXml, "item_common_static", EItemInfoCommonOwner, "owner", "name");
+    //common_group->AddRow(uiXml, "item_common_static", "rank", "newbie");
+   // common_group->AddRow(uiXml, "item_common_static", "class", "Bag");
+   // common_group->AddRow(uiXml, "item_common_static", "weight", "1.0");
+   // common_group->AddRow(uiXml, "item_common_static", "owner", "name");
 
     // Общая информация о контейнер
-    auto* container_group = xr_new<CUIIteminfoContainerGroup>();
-    container_group->Init(uiXml, "container_group", 0);
-    container_group->SetAutoDelete(true);
+    //auto* container_group = xr_new<CUIItemInfoGroup>();
+    //container_group->Init(uiXml, "container_group", 0);
+    //container_group->SetAutoDelete(true);
 
-    UI_main_group.AddGroup(EItemInfoContainerGroup, container_group);
-    m_stats_scroll->AddWindow(container_group, true);
+    //UI_main_group.AddGroup(EItemInfoContainerGroup, container_group);
+    //m_stats_scroll->AddWindow(container_group, true);
 
-    container_group->AddRow(uiXml, "item_common_static", EItemInfoContainerType, "type", "bag");
-    container_group->AddRow(uiXml, "item_common_static", EItemInfoContainerDefence, "defence", "100%");
-    container_group->AddRow(uiXml, "item_common_static", EItemInfoContainerEffect, "effecty", "100%");
-    container_group->AddRow(uiXml, "item_common_static", EItemInfoContainerSlots, "slots", "0");
+   // container_group->AddRow(uiXml, "item_common_static", "type", "bag");
+    //container_group->AddRow(uiXml, "item_common_static", "defence", "100%");
+    //container_group->AddRow(uiXml, "item_common_static", "effecty", "100%");
+    //container_group->AddRow(uiXml, "item_common_static", "slots", "0");
 
     // Информация о заражениях, которые защищает контейнер. Так как он может и не иметь защиты, то на момент инита создадим только саму группу
-    auto* infection_group = xr_new<CUIItemInfoInfectionGroup>();
-    infection_group->Init(uiXml, "infection_group", 0);
-    infection_group->SetAutoDelete(true);
-    infection_group->Show(false);
+    //auto* infection_group = xr_new<CUIItemInfoGroup>();
+    //infection_group->Init(uiXml, "infection_group", 0);
+    //infection_group->SetAutoDelete(true);
+   // infection_group->Show(false);
 
-    UI_main_group.AddGroup(EItemInfoContainerInfectionGroup, infection_group);
-    m_stats_scroll->AddWindow(infection_group, true);
+   // UI_main_group.AddGroup(EItemInfoContainerInfectionGroup, infection_group);
+   // m_stats_scroll->AddWindow(infection_group, true);
+
+    //Информация об артефактах
+    //auto* artefacts_group = xr_new<CUIItemInfoGroup>();
+   // artefacts_group->Init(uiXml, "infection_group", 0);
+   // infection_group->SetAutoDelete(true);
+   // infection_group->Show(false);
+
+   // UI_main_group.AddGroup(EItemInfoArtefactGroup, artefacts_group);
+    //m_stats_scroll->AddWindow(artefacts_group, true);
 
     // Информация о характеристиках контейнера. Так как он может и не иметь характеристик, то на момент инита создадим только саму группу
-    auto* char_group = xr_new<CUIItemInfoCharGroup>();
-    char_group->Init(uiXml, "char_group", 0);
-    char_group->SetAutoDelete(true);
-    char_group->Show(false);
+   // auto* char_group = xr_new<CUIItemInfoGroup>();
+   // char_group->Init(uiXml, "char_group", 0);
+   // char_group->SetAutoDelete(true);
+   // char_group->Show(false);
 
-    UI_main_group.AddGroup(EItemInfoContainerCharGroup, char_group);
-    m_stats_scroll->AddWindow(char_group, true);
+   // UI_main_group.AddGroup(EItemInfoContainerCharGroup, char_group);
+    //m_stats_scroll->AddWindow(char_group, true);
+    
+    //Описание предмета, если таковая есть
+
+
+    
 };
+
+void CUIItemContainerInfo::ReinitInfo()
+{
+    SetCommonInfo(active_item);
+    SetArtefactInfo(active_item);
+
+}
 
 bool CUIItemContainerInfo::OnMouse(float x, float y, EUIMessages mouse_action)
 {
@@ -163,15 +177,16 @@ bool CUIItemContainerInfo::OnMouse(float x, float y, EUIMessages mouse_action)
 
 void CUIItemContainerInfo::SetCommonInfo(CSCArtefactContainer* item)
 {
-    // Заместо созданных сейчас данных будут читаться данные контейнера, но его пока нет
-    auto wnd = UI_main_group.GetGroup(EItemInfoCommonGroup);
-    CUIItemInfoCommonGroup* group = smart_cast<CUIItemInfoCommonGroup*>(wnd);
-
     CUIXml uiXml;
     bool result = uiXml.Init(CONFIG_PATH, UI_PATH, ITEM_BIG_INFO);
     R_ASSERT3(result, "file parsing error", uiXml.m_xml_file_name);
 
-    shared_str item_name = ""; // item->Name();
+    auto common_group = xr_new<CUIItemInfoGroup>();
+    common_group->Init(uiXml, "common_group", 0);
+    common_group->SetAutoDelete(true);
+
+
+    shared_str item_name = smart_cast<CInventoryItem*>(item)->Name();
     shared_str rank = item->GetItemRank();
     shared_str cls = item->GetItemClass().c_str();
     float weight = item->Weight();
@@ -182,61 +197,63 @@ void CUIItemContainerInfo::SetCommonInfo(CSCArtefactContainer* item)
     LPCSTR rank_str = rank.c_str();
     if (rank_str)
     {
-        auto* rank_row = group->GetRow(EItemInfoCommonRank);
-        if (!rank_row)
-        {
-            rank_row = group->AddRow(uiXml, "item_common_static", EItemInfoCommonRank, "rank", rank_str);
-        }
+        auto* rank_row = common_group->AddRow(uiXml, "common_group");
 
         // Позже здесь создадим строку, если ее нет, но пока ничегно не делаем
         rank_row->SetName(*CStringTable().translate("sc_st_rank_name"));
-        rank_row->SetValue(rank_str);
+
+        string256 buff;
+        xr_sprintf(buff, "sc_%s", rank_str);
+        rank_str = buff;
+
+        rank_row->SetValue(*CStringTable().translate(rank_str));
+        rank_row->SetNameColor(GRAY_COLOR);
+
+        Rank rank = ParseRank(item->m_ItemRank);
+        rank_row->SetValueColor(GetRankColor(rank));
     }
 
     LPCSTR cls_str = cls.c_str();
     if (cls_str)
     {
-        auto* cls_row = group->GetRow(EItemInfoCommonClass);
-        if (!cls_row)
-        {
-            cls_row = group->AddRow(uiXml, "item_common_static", EItemInfoCommonClass, "class", cls_str);
-        }
+        auto* cls_row = common_group->AddRow(uiXml, "item_common_static", "class", cls_str);
         // Позже здесь создадим строку, если ее нет, но пока ничегно не делаем
         cls_row->SetName(*CStringTable().translate("sc_st_class_name"));
+        cls_row->SetNameColor(GRAY_COLOR);
         cls_row->SetValue(cls_str);
+        cls_row->SetValueColor(GRAY_COLOR);
     }
 
     if (weight)
     {
-        shared_str str = ValueToString(weight);
-        auto* weight_row = group->GetRow(EItemInfoCommonWeight);
-        if (!weight_row)
-        {
-            weight_row = group->AddRow(uiXml, "item_common_static", EItemInfoCommonWeight, "weight", str.c_str());
-        }
+        shared_str str = ValueToString(weight).c_str();
+        auto* weight_row = common_group->AddRow(uiXml, "item_common_static", "weight", str.c_str());
         // Позже здесь создадим строку, если ее нет, но пока ничегно не делаем
         weight_row->SetName(*CStringTable().translate("sc_st_weight_name"));
         weight_row->SetValue(str.c_str());
+        weight_row->SetNameColor(GRAY_COLOR);
+        weight_row->SetValueColor(GRAY_COLOR);
     }
 
     LPCSTR owner_str = owner_name.c_str();
     if (owner_str)
     {
-        auto* owner_row = group->GetRow(EItemInfoCommonOwner);
-        if (!owner_row)
-        {
-            owner_row = group->AddRow(uiXml, "item_common_static", EItemInfoCommonOwner, "owner", owner_str);
-        }
+        auto* owner_row = common_group->AddRow(uiXml, "item_common_static", "owner", owner_str);
         // Позже здесь создадим строку, если ее нет, но пока ничегно не делаем
         owner_row->SetName(*CStringTable().translate("sc_st_owner_name"));
         owner_row->SetValue(owner_str);
+        owner_row->SetNameColor(GRAY_COLOR);
+        owner_row->SetValueColor(WHITE_COLOR);
     }
 
-    if (group->GetGroupSize() > 0)
+    if (common_group->GetGroupSize() > 0)
     {
-        group->Show(true);
+        common_group->Show(true);
         m_stats_scroll->ForceUpdate();
     }
+
+    common_group->RecalculateLayout();
+    m_stats_scroll->AddWindow(common_group, true);
 }
 
 void CUIItemContainerInfo::ClearCommonInfo()
@@ -248,79 +265,84 @@ void CUIItemContainerInfo::ClearCommonInfo()
         return;
     }
 
-    CUIItemInfoCommonGroup* group = smart_cast<CUIItemInfoCommonGroup*>(wnd);
-    if (group)
-        group->ClearAllRows();
-
-    wnd->Show(false);
+    CUIItemInfoGroup* group = smart_cast<CUIItemInfoGroup*>(wnd);
+    
+    group->ClearAllRows();
+    UI_main_group.RemoveGroup(EItemInfoCommonGroup);
+    m_stats_scroll->RemoveWindow(wnd);
+    wnd->DetachFromParent();
 }
 
 void CUIItemContainerInfo::SetContainerInfo(CSCArtefactContainer* item)
 {
-    // контейнера пока нет, так что пока просто создаем заглушку
-    CUIWindow* wnd = UI_main_group.GetGroup(EItemInfoContainerGroup);
-    if (!wnd)
-        return;
+    CUIXml uiXml;
+    bool result = uiXml.Init(CONFIG_PATH, UI_PATH, ITEM_BIG_INFO);
+    R_ASSERT3(result, "file parsing error", uiXml.m_xml_file_name);
 
-    CUIIteminfoContainerGroup* group = smart_cast<CUIIteminfoContainerGroup*>(wnd);
-    if (!group)
-        return;
+    CUIItemInfoGroup* group = xr_new<CUIItemInfoGroup>();
+    group->Init(uiXml, "common_group", 0);
+    group->SetAutoDelete(true);
 
     shared_str subclass = item->GetItemSubClass();
     const auto& defence = item->GetContainerDefence();
     const auto& effect = item->GetContainerEffective();
     const auto& slots = item->GetContainerArtSlots();
 
-    CUIXml uiXml;
-    bool result = uiXml.Init(CONFIG_PATH, UI_PATH, ITEM_BIG_INFO);
-    R_ASSERT3(result, "file parsing error", uiXml.m_xml_file_name);
-
     LPCSTR subclass_str = subclass.c_str();
     if (subclass_str)
     {
-        auto* type_row = group->GetRow(EItemInfoContainerType);
-        if (!type_row)
-        {
-            type_row = group->AddRow(uiXml, "item_common_static", EItemInfoContainerType, "type", subclass_str);
-        }
-        type_row->SetName(*CStringTable().translate("sc_st_subclass_name"));
-        type_row->SetValue(subclass_str);
+        auto* type_row = group->AddRow(uiXml, "item_common_static", "type", subclass_str);
+        type_row->SetName(*CStringTable().translate(subclass_str));
+        type_row->SetNameColor(GRAY_COLOR);
     }
 
     if (defence)
     {
-        auto* defence_row = group->GetRow(EItemInfoContainerDefence);
-        shared_str str = ValueToString(defence);
-        if (!defence_row)
-        {
-            defence_row = group->AddRow(uiXml, "item_common_static", EItemInfoContainerDefence, "defence", str.c_str());
-        }
+        shared_str str = ValueToString(defence).c_str();
+        auto* defence_row = group->AddRow(uiXml, "item_common_static", "defence", str.c_str());
+
         defence_row->SetName(*CStringTable().translate("sc_st_cont_defence"));
-        defence_row->SetValue(str.c_str());
+        defence_row->SetNameColor(GRAY_COLOR);
+
+        std::string res;
+        res += str;
+        res+= "%";
+
+        defence_row->SetValue(res.c_str());
+        defence_row->SetBackColor(GRAY_COLOR);
     }
 
     if (effect)
     {
-        auto* effect_row = group->GetRow(EItemInfoContainerEffect);
-        shared_str str = ValueToString(effect);
-        if (!effect_row)
-        {
-            effect_row = group->AddRow(uiXml, "item_common_static", EItemInfoContainerEffect, "effect", str.c_str());
-        }
+        shared_str str = ValueToString(effect).c_str();
+        auto* effect_row = group->AddRow(uiXml, "item_common_static", "effect", str.c_str());
+
         effect_row->SetName(*CStringTable().translate("sc_st_cont_effect"));
-        effect_row->SetValue(str.c_str());
+        effect_row->SetNameColor(GRAY_COLOR);
+
+
+        std::string res;
+        res += str;
+        res += "%";
+
+        effect_row->SetValue(res.c_str());
     }
 
     if (slots)
     {
-        auto* slots_row = group->GetRow(EItemInfoContainerSlots);
-        shared_str str = ValueToString(slots);
-        if (!slots_row)
-        {
-            slots_row = group->AddRow(uiXml, "item_common_static", EItemInfoContainerSlots, "slots", str.c_str());
-        }
+        shared_str str = ValueToString(slots).c_str();
+        auto* slots_row = group->AddRow(uiXml, "item_common_static", "slots", str.c_str());
+
         slots_row->SetName(*CStringTable().translate("sc_st_cont_slots"));
-        slots_row->SetValue(str.c_str());
+        slots_row->SetNameColor(GRAY_COLOR);
+
+        std::string res;
+        res += ValueToString(item->GetSize()).c_str();
+        res += "/";
+        res += str.c_str();
+
+        slots_row->SetValue(res.c_str());
+        slots_row->SetBackColor(subst_alpha(GRAY_COLOR, 60));
     }
 
     if (group->GetGroupSize() > 0)
@@ -339,31 +361,22 @@ void CUIItemContainerInfo::ClearContainerInfo()
         return;
     }
 
-    CUIIteminfoContainerGroup* group = smart_cast<CUIIteminfoContainerGroup*>(wnd);
-    if (group)
-        group->ClearAllRows();
-    wnd->Show(false);
+    CUIItemInfoGroup* group = smart_cast<CUIItemInfoGroup*>(wnd);
+    group->ClearAllRows();
+    UI_main_group.RemoveGroup(EItemInfoContainerGroup);
+    m_stats_scroll->RemoveWindow(group);
+    group->DetachFromParent();
 }
 
 void CUIItemContainerInfo::SetInfectionInfo(CSCArtefactContainer* item)
 {
-    CUIWindow* wnd = UI_main_group.GetGroup(EItemInfoContainerInfectionGroup);
-    if (!wnd)
-    {
-        Msg("CUIItemContainerInfo::SetInfectionDefence: infection group is nullptr");
-        return;
-    }
-
-    CUIItemInfoInfectionGroup* group = smart_cast<CUIItemInfoInfectionGroup*>(wnd);
-    if (!group)
-        return;
-
-    if (group)
-        group->Show(true);
-
     CUIXml uiXml;
     bool result = uiXml.Init(CONFIG_PATH, UI_PATH, ITEM_BIG_INFO);
     R_ASSERT3(result, "file parsing error", uiXml.m_xml_file_name);
+
+    CUIItemInfoGroup* group = xr_new<CUIItemInfoGroup>();
+    group->Init(uiXml, "common_group", 0);
+    group->SetAutoDelete(true);
 
     for (int i = ERadiation_inf; i < EInfectionMax; ++i)
     {
@@ -372,15 +385,25 @@ void CUIItemContainerInfo::SetInfectionInfo(CSCArtefactContainer* item)
         if (!pValue)
             continue;
 
-        shared_str str = ValueToString(*pValue);
+        shared_str str = ValueToString(*pValue).c_str();
 
-        auto* row = group->GetRow(type);
-        if (!row)
-        {
-            row = group->AddRow(uiXml, "infection_static", type, _imm_infection_name[i], str.c_str());
-        }
+        auto* row = group->AddRow(uiXml, "infection_static", _imm_infection_name[i], str.c_str());
         row->SetName(*CStringTable().translate(_imm_infection_name[i]));
-        row->SetValue(str.c_str());
+        row->SetNameColor(GRAY_COLOR);
+
+        //Пока что просто ноль, потому что артефакты не влияют на итоговую защиту. Так что 0 заражения < максимум защиты
+        std::string res;
+        res += "%c[green]";
+        res += " 0";
+        res += "%c[default]";
+        res += " /";
+        res += str.c_str();
+
+        row->SetValue(res.c_str());
+        row->AdjsutHeight();
+
+        if ((i % 2) != 0)
+            row->SetBackColor(subst_alpha(GRAY_COLOR, 60));
     }
 
     if (group->GetGroupSize() > 0)
@@ -398,30 +421,28 @@ void CUIItemContainerInfo::ClearInfectionInfo()
         Msg("CUIItemContainerInfo::ClearInfectionDefence: infection group is nullptr");
         return;
     }
-    CUIItemInfoInfectionGroup* group = smart_cast<CUIItemInfoInfectionGroup*>(wnd);
-    if (group)
-        group->ClearAllRows();
-    wnd->Show(false);
+    CUIItemInfoGroup* group = smart_cast<CUIItemInfoGroup*>(wnd);
+    group->ClearAllRows();
+    UI_main_group.RemoveGroup(EItemInfoContainerInfectionGroup);
+    m_stats_scroll->RemoveWindow(group);
+    group->DetachFromParent();
 }
 
 void CUIItemContainerInfo::SetFinalCharInfo(CSCArtefactContainer* item)
 {
-    CUIWindow* wnd = UI_main_group.GetGroup(EItemInfoContainerCharGroup);
-    if (!wnd)
-    {
-        Msg("CUIItemContainerInfo::SetFinalChar: char group is nullptr");
-        return;
-    }
-    CUIItemInfoCharGroup* group = smart_cast<CUIItemInfoCharGroup*>(wnd);
-    if (!group)
-        return;
-
-    if (group)
-        group->Show(true);
-
     CUIXml uiXml;
     bool result = uiXml.Init(CONFIG_PATH, UI_PATH, ITEM_BIG_INFO);
     R_ASSERT3(result, "file parsing error", uiXml.m_xml_file_name);
+
+    CUIItemInfoGroup* group = xr_new<CUIItemInfoGroup>();
+    group->Init(uiXml, "common_group", 0);
+    group->SetAutoDelete(true);
+
+
+    auto* final_char_str = group->AddRow(uiXml, "static_char");
+    final_char_str->SetName(*CStringTable().translate("sc_final_char_string"));
+    final_char_str->SetNameColor(GRAY_COLOR);
+    final_char_str->SetValue("");
 
     for (int i = EJivuchest; i < EItemCharMax; ++i)
     {
@@ -430,16 +451,26 @@ void CUIItemContainerInfo::SetFinalCharInfo(CSCArtefactContainer* item)
         if (!value)
             continue;
 
-        shared_str str = ValueToString(*value);
+        shared_str str = ValueToString(*value).c_str();
 
-        auto* row = group->GetRow(type);
-        if (!row)
-        {
-            row = group->AddRow(uiXml, "static_char", type, _imm_char_names[i], str.c_str());
-        }
+        auto* row = group->AddRow(uiXml, "static_char", _imm_char_names[i], str.c_str());
         row->SetName(*CStringTable().translate(_imm_char_names[i]));
         row->SetValue(str.c_str());
+
+        if (*value >= 0)
+        {
+            row->SetNameColor(GREEN_COLOR);
+            row->SetValueColor(GREEN_COLOR);
+        }
+        else
+        {
+            row->SetNameColor(RED_COLOR);
+            row->SetValueColor(RED_COLOR);
+        }
+        row->AdjsutHeight();
     }
+
+
 
     if (group->GetGroupSize() > 0)
     {
@@ -456,12 +487,86 @@ void CUIItemContainerInfo::ClearFinalCharInfo()
         Msg("CUIItemContainerInfo::ClearFinalChar: char group is nullptr");
         return;
     }
-    CUIItemInfoCharGroup* group = smart_cast<CUIItemInfoCharGroup*>(wnd);
-    if (group)
-        group->ClearAllRows();
-    wnd->Show(false);
+    CUIItemInfoGroup* group = smart_cast<CUIItemInfoGroup*>(wnd);
+
+    group->ClearAllRows();
+    UI_main_group.RemoveGroup(EItemInfoContainerCharGroup);
+    m_stats_scroll->RemoveWindow(group);
+    group->DetachFromParent();
 }
 
+void CUIItemContainerInfo::SetArtefactInfo(CSCArtefactContainer* item)
+{
+    if (!item)
+        return;
+
+    if (item->GetSize() <= 0)
+        return;
+
+    CUIXml uiXml;
+    bool result = uiXml.Init(CONFIG_PATH, UI_PATH, ITEM_BIG_INFO);
+    R_ASSERT3(result, "file parsing error", uiXml.m_xml_file_name);
+
+    CUIItemInfoGroup* group = xr_new<CUIItemInfoGroup>();
+    group->Init(uiXml, "common_group", 0);
+    group->SetAutoDelete(true);
+
+    auto* final_char_str = group->AddRow(uiXml, "static_char");
+    final_char_str->SetName(*CStringTable().translate("sc_artefacts_text"));
+    final_char_str->SetNameColor(GRAY_COLOR);
+    final_char_str->SetValue("");
+
+
+    for (u32 i = 0; i != item->GetSize(); ++i)
+    {
+        auto info = item->GetArtefactInfo(i);
+        shared_str sec = info.section;
+
+        if (!pSettings->section_exist(sec))
+            return;
+
+        shared_str name = *CStringTable().translate(pSettings->r_string(sec, "inv_name"));
+        //Пока читаем дефолт ранг, потом будем читать сохранение
+        Rank rank = ParseRank(pSettings->r_string(sec, "item_rank"));
+        //Позже здесь будем читать также и заточку, состояние
+
+        auto* row = group->AddRow(uiXml, "static_char");
+        std::string res;
+        res += name.c_str();
+
+        if (info.artefact_upgrade > 0)
+        {
+            res += " | +";
+            res += ValueToString(static_cast<int>(info.artefact_upgrade)).c_str();
+        }
+
+        row->SetName(res.c_str());
+        std::string value_res;
+        value_res += ValueToString(info.artefact_cond * 100).c_str();
+        value_res += "%";
+        row->SetValue(value_res.c_str());
+        
+
+        row->SetNameColor(GetRankColor(rank));
+        row->SetValueColor(GetRankColor(rank));
+    }
+}
+
+void CUIItemContainerInfo::ClearArtefactInfo()
+{
+    CUIWindow* wnd = UI_main_group.GetGroup(EItemInfoArtefactGroup);
+    if (!wnd)
+    {
+        Msg("CUIItemContainerInfo::ClearArtefactInfo: artefact group is nullptr");
+        return;
+    }
+    CUIItemInfoGroup* group = smart_cast<CUIItemInfoGroup*>(wnd);
+    
+    group->ClearAllRows();
+    UI_main_group.RemoveGroup(EItemInfoArtefactGroup);
+    m_stats_scroll->RemoveWindow(group);
+    group->DetachFromParent();
+}
 
 void CUIItemContainerInfo::SetArtCells(CSCArtefactContainer* item)
 {
@@ -484,8 +589,7 @@ void CUIItemContainerInfo::SetArtCells(CSCArtefactContainer* item)
 
         if (i < item->GetSize())
         {
-            auto info = item->GetArtefactInfo(i);
-            cell->SetArtefact(info);
+            cell->SetArtefact(item->GetArtefactInfo(i));
         }
 
         UI_art_cells.push_back(cell);
@@ -521,26 +625,27 @@ void CUIItemContainerInfo::SetArtCells2()
 
     int i = 0;
 
-    if (m_active_cell && m_active_cell->HasItem())
-    {
-        CUIitemContainerCellOffer* offer_cell = xr_new<CUIitemContainerCellOffer>();
-        offer_cell->SetAutoDelete(true);
-        AttachChild(offer_cell);
-        offer_cell->Init();
-        offer_cell->Show(false);
+    CUIitemContainerCellOffer* offer_cell = xr_new<CUIitemContainerCellOffer>();
+    offer_cell->SetAutoDelete(true);
+    AttachChild(offer_cell);
+    offer_cell->Init();
+    offer_cell->Show(false);
 
-        Fvector2 wnd_size = offer_cell->GetWndSize();
-        Fvector2 wnd_pos = offer_cell->GetWndPos();
+    Fvector2 wnd_size = offer_cell->GetWndSize();
+    Fvector2 wnd_pos = offer_cell->GetWndPos();
 
-        UI_art_cells_2.push_back(offer_cell);
-        offer_cell->SetNullCell();
-        m_art_offer_cell_x += wnd_size.x + 5.0f;
+    UI_art_cells_2.push_back(offer_cell);
+    offer_cell->SetNullCell();
+    m_art_offer_cell_x += wnd_size.x + 5.0f;
 
-        ++i;
-    }
+    ++i;
 
     for (const auto& it : inventory_owner->inventory().m_all)
     {
+        if (it->object().getDestroy())
+            continue;
+
+
         CArtefact* art = smart_cast<CArtefact*>(it);
         if (!art)
             continue;
@@ -559,6 +664,9 @@ void CUIItemContainerInfo::SetArtCells2()
         SArtefactInfo info;
         info.section = art->cNameSect();
         info.obj_id = art->ID();
+        info.artefact_power = art->m_artefact_power;
+        info.artefact_cond = art->GetCondition();
+        info.artefact_upgrade = art->m_artefact_upgrade;
 
         offer_cell->PrepareCell(info);
         offer_cell->SetWndPos(Fvector2(wnd_pos.x + m_art_offer_cell_x, wnd_pos.y));
@@ -608,6 +716,7 @@ void CUIItemContainerInfo::Show(CSCItemContainer* item)
     SetContainerInfo(active_item);
     SetInfectionInfo(active_item);
     SetFinalCharInfo(active_item);
+    SetArtefactInfo(active_item);
     SetArtCells(active_item);
     SetArtCells2();
 
@@ -616,6 +725,7 @@ void CUIItemContainerInfo::Show(CSCItemContainer* item)
     {
         Init();
         m_need_reinit = false;
+
     }
     if (m_need_update_scroll)
     {
@@ -634,6 +744,7 @@ void CUIItemContainerInfo::Hide()
     ClearContainerInfo();
     ClearInfectionInfo();
     ClearFinalCharInfo();
+    ClearArtefactInfo();
     ClearArtCells();
     ClearArtCells2();
 
@@ -652,7 +763,11 @@ void CUIItemContainerInfo::Draw()
         m_need_reinit = false;
         ReinitCells();
 
-
+        SetCommonInfo(active_item);
+        SetContainerInfo(active_item);
+        SetArtefactInfo(active_item);
+        
+        m_stats_scroll->ForceUpdate();
     }
 }
 
@@ -661,7 +776,7 @@ void CUIItemContainerInfo::ReinitCells()
     auto inventory_owner = smart_cast<CInventoryOwner*>(Actor());
     if (!inventory_owner)
         return;
-
+    ClearArtefactInfo();
     ClearArtCells2();
     SetArtCells2();
     m_active_cell = nullptr;
@@ -695,6 +810,33 @@ void CUIItemContainerInfo::SendMessage(CUIWindow* pWnd, s16 msg, void* pData)
         ClearArtCells2();
     }
 
+    if (msg == STATIC_FOCUS_RECEIVED)
+    {
+        auto art_cell = smart_cast<CUIItemContainerArtCell*>(pWnd);
+        auto offer_cell = smart_cast<CUIitemContainerCellOffer*>(pWnd);
+
+        CUIInventoryWnd* inv_wnd = smart_cast<CUIInventoryWnd*>(GetParent());
+
+        if (art_cell && art_cell->GetArtefact())
+            inv_wnd->UI_small_info_box.ShowByInfo(art_cell->GetArtefact());
+        else if (offer_cell && offer_cell->GetArtefact())
+            inv_wnd->UI_small_info_box.ShowByInfo(offer_cell->GetArtefact());
+
+        inv_wnd->UI_small_info_box.BringAllToTop();
+
+    }
+    else if (msg == STATIC_FOCUS_LOST)
+    {
+        auto art_cell = smart_cast<CUIItemContainerArtCell*>(pWnd);
+        auto offer_cell = smart_cast<CUIitemContainerCellOffer*>(pWnd);
+          
+        CUIInventoryWnd* inv_wnd = smart_cast<CUIInventoryWnd*>(GetParent());
+
+        if (art_cell || offer_cell)
+          inv_wnd->UI_small_info_box.Hide();
+    }
+
+
     inherited::SendMessage(pWnd, msg, pData);
 }
 
@@ -709,7 +851,7 @@ void CUIItemContainerInfo::OnArtCellClick()
     auto it_e = UI_art_cells_2.end();
 
     auto it = it_b;
-    if (m_active_cell->HasItem())
+    if (!m_active_cell->HasItem())
         auto it = it_b + 1;
 
 
@@ -727,50 +869,59 @@ void CUIItemContainerInfo::OnArtCellClick()
 
 void CUIItemContainerInfo::OnOfferCellClick(CUIitemContainerCellOffer* offer_cell)
 {
-    if (!offer_cell)
-    {
-        Msg("CUIItemContainerInfo::OnOfferCellClick: No offer item");
+    if (!offer_cell || !active_item || !m_active_cell)
         return;
-    }
 
-    if (!active_item)
-    {
-        Msg("CUIItemContainerInfo::onOfferCellClick: No active item!");
-        return;
-    }
+    bool offer_has_item = offer_cell->HasItem();
+    bool cell_has_item = m_active_cell->HasItem();
 
-    if (!m_active_cell)
+    //замена артефакта
+    if (offer_has_item && cell_has_item)
     {
-        Msg("CUIItemContainerInfo::onOfferCellClick: No active cell!");
-        return;
-    }
+        SArtefactInfo offer_info = *offer_cell->GetArtefact();
+        SArtefactInfo cell_info = *m_active_cell->GetArtefact();
 
-    //Замена артефакта
-    if (offer_cell->HasItem() && m_active_cell->HasItem())
-    {
-        SArtefactInfo* offer_info = offer_cell->GetArtefact();
-        SArtefactInfo* cell_info = m_active_cell->GetArtefact();
+        if (!active_item->RemoveItem(cell_info))
+        {
+            Msg("CUIItemContainerInfo::OnOfferCellClick: Offer and Cell: Remove cell info was falsed");
+            return;
+        }
+            
 
-        active_item->RemoveItem(*cell_info);
-        active_item->PutItem(*offer_info);
-        m_active_cell->SetArtefact(*offer_info);
-        //Msg("CUIItemContainerInfo::onOfferCellClick: Offer and cell has item");
+        if (!active_item->PutItem(offer_info))
+        {
+            Msg("CUIItemContainerInfo::OnOfferCellClick: Offer and Cell: Put offer was falled");
+            active_item->PutItem(cell_info);
+            return;
+        }
+
+        m_active_cell->SetArtefact(offer_info);
     }
-    //Установка артефакта
-    else if (offer_cell->HasItem() && !m_active_cell->HasItem())
+    else if (offer_has_item && !cell_has_item)
     {
-        SArtefactInfo* offer_info = offer_cell->GetArtefact();
-        active_item->PutItem(*offer_info);
-        m_active_cell->SetArtefact(*offer_info);
-        //Msg("CUIItemContainerInfo::onOfferCellClick: Offer has item but not cell");
+        SArtefactInfo offer_info = *offer_cell->GetArtefact();
+
+        if (!active_item->PutItem(offer_info))
+        {
+            Msg("CUIItemContainerInfo::OnOfferCellClick: Offer only: Put offer was falled");
+            return;
+        }
+           
+
+        m_active_cell->SetArtefact(offer_info);
     }
-    //Снятие артефакта
-    else if (!offer_cell->HasItem() && m_active_cell->HasItem())
+    else if (!offer_has_item && cell_has_item)
     {
-        SArtefactInfo* cell_info = m_active_cell->GetArtefact();
-        active_item->RemoveItem(*cell_info);
+        SArtefactInfo cell_info = *m_active_cell->GetArtefact();
+
+        if (!active_item->RemoveItem(cell_info))
+        {
+            Msg("CUIItemContainerInfo::OnOfferCellClick: Cell only: Remove cell was faield");
+            return;
+        }
+            
+
         m_active_cell->RemoveArtefact();
-        //Msg("CUIItemContainerInfo::onOfferCellClick: Offer has not item but active cell has");
     }
 
     m_art_offer_cell_x = 0.f;
@@ -780,7 +931,7 @@ void CUIItemContainerInfo::OnOfferCellClick(CUIitemContainerCellOffer* offer_cel
 
 CUIItemContainerArtCell::CUIItemContainerArtCell() {};
 
-CUIItemContainerArtCell::~CUIItemContainerArtCell() { m_item_info = nullptr; };
+CUIItemContainerArtCell::~CUIItemContainerArtCell() {};
 
 void CUIItemContainerArtCell::Init()
 {
@@ -794,14 +945,17 @@ void CUIItemContainerArtCell::Init()
 
     AttachChild(&UI_back);
     xml_init.InitStatic(uiXml, "back", 0, &UI_back);
-
-    AttachChild(&UI_corner);
-    xml_init.InitStatic(uiXml, "corner", 0, &UI_corner);
-
+    Register(&UI_back);
+    AddCallback(UI_back.WindowName().c_str(), STATIC_FOCUS_RECEIVED, fastdelegate::MakeDelegate(this, &CUIItemContainerArtCell::OnCellFocus));
+    AddCallback(UI_back.WindowName().c_str(), STATIC_FOCUS_LOST, fastdelegate::MakeDelegate(this, &CUIItemContainerArtCell::OnCellFocusLost));
 
     AttachChild(&UI_color_back);
     xml_init.InitStatic(uiXml, "color_back", 0, &UI_color_back);
     UI_color_back.Show(false);
+
+    AttachChild(&UI_corner);
+    xml_init.InitStatic(uiXml, "corner", 0, &UI_corner);
+
 
     AttachChild(&UI_item_icon);
     xml_init.InitStatic(uiXml, "item_icon", 0, &UI_item_icon);
@@ -822,6 +976,14 @@ void CUIItemContainerArtCell::Init()
 
 }
 
+void CUIItemContainerArtCell::OnCellFocus(CUIWindow* w, void* d) 
+{ GetParent()->SendMessage(this, STATIC_FOCUS_RECEIVED); }
+
+void CUIItemContainerArtCell::OnCellFocusLost(CUIWindow* w, void* d) 
+{ 
+    GetParent()->SendMessage(this, STATIC_FOCUS_LOST); 
+}
+
 void CUIItemContainerArtCell::OnMainButton(CUIWindow* w, void* d) 
 { 
     GetParent()->SendMessage(this, CONTAINER_INFO_ART_CELL_CLICK);
@@ -834,32 +996,38 @@ void CUIItemContainerArtCell::OnUpButton(CUIWindow* w, void* d)
 
 void CUIItemContainerArtCell::SendMessage(CUIWindow* pWnd, s16 msg, void* pData) { CUIWndCallback::OnEvent(pWnd, msg, pData); }
 
-void CUIItemContainerArtCell::SetArtefact(SArtefactInfo info)
+void CUIItemContainerArtCell::SetArtefact(const SArtefactInfo& info)
 {
-    shared_str section = info.section;
-    if (!pSettings->section_exist(section))
-        return;
+    m_item_info = info;
+    m_has_item = true;
 
-    shared_str tex_name = pSettings->r_string(section, "icon_name");
-    m_item_info = &info;
+    shared_str tex_name = pSettings->r_string(info.section, "icon_name");
+
+    Rank rank = ParseRank(pSettings->r_string(info.section, "item_rank"));
+    u32 color = GetRankColor(rank);
+
     UI_item_icon.InitTexture(tex_name.c_str());
     UI_item_icon.Show(true);
     UI_up_btn.Show(true);
-    UI_main_btn.Enable(true);
+    UI_corner.Show(true);
+    UI_color_back.Show(true);
+
+    UI_corner.SetColor(color);
+    UI_color_back.SetColor(subst_alpha(color, 25));
 }
 
 void CUIItemContainerArtCell::RemoveArtefact()
-{
-    if (!m_item_info)
-        return;
-
+{   
+    m_has_item = false;
     UI_item_icon.Show(false);
-    m_item_info = nullptr;
+    UI_up_btn.Show(false);
+    UI_corner.SetColor(GRAY_COLOR);
+    UI_color_back.Show(false);
 }
 
 
 CUIitemContainerCellOffer::CUIitemContainerCellOffer() {};
-CUIitemContainerCellOffer::~CUIitemContainerCellOffer() { m_item_info = nullptr; };
+CUIitemContainerCellOffer::~CUIitemContainerCellOffer() {};
 
 void CUIitemContainerCellOffer::Init()
 {
@@ -873,13 +1041,16 @@ void CUIitemContainerCellOffer::Init()
 
     AttachChild(&UI_back);
     xml_init.InitStatic(uiXml, "back", 0, &UI_back);
-
-    AttachChild(&UI_corner);
-    xml_init.InitStatic(uiXml, "corner", 0, &UI_corner);
+    Register(&UI_back);
+    AddCallback(UI_back.WindowName().c_str(), STATIC_FOCUS_RECEIVED, fastdelegate::MakeDelegate(this, &CUIitemContainerCellOffer::OnCellFocus));
+    AddCallback(UI_back.WindowName().c_str(), STATIC_FOCUS_LOST, fastdelegate::MakeDelegate(this, &CUIitemContainerCellOffer::OnCellFocusLost));
 
     AttachChild(&UI_color_back);
     xml_init.InitStatic(uiXml, "color_back", 0, &UI_color_back);
     UI_color_back.Show(false);
+
+    AttachChild(&UI_corner);
+    xml_init.InitStatic(uiXml, "corner", 0, &UI_corner);
 
     AttachChild(&UI_item_icon);
     xml_init.InitStatic(uiXml, "item_icon", 0, &UI_item_icon);
@@ -891,26 +1062,48 @@ void CUIitemContainerCellOffer::Init()
 
 }
 
+void CUIitemContainerCellOffer::OnCellFocus(CUIWindow* w, void* d)
+{
+    return;
+    GetParent()->SendMessage(this, STATIC_FOCUS_RECEIVED);
+}
+
+void CUIitemContainerCellOffer::OnCellFocusLost(CUIWindow* w, void* d)
+{
+    return;
+    GetParent()->SendMessage(this, STATIC_FOCUS_LOST);
+}
+
 void CUIitemContainerCellOffer::SendMessage(CUIWindow* pWnd, s16 msg, void* pData) { CUIWndCallback::OnEvent(pWnd, msg, pData); }
 
 void CUIitemContainerCellOffer::SetNullCell()
 {   
-    m_item_info = nullptr;
-    UI_corner.SetColor(15000000);
+    m_has_item = false;
+    UI_corner.SetColor(GRAY_COLOR);
     UI_color_back.Show(false);
     UI_item_icon.Show(false);
+    UI_corner.Show(false);
 }
 
-void CUIitemContainerCellOffer::PrepareCell(SArtefactInfo info) 
-{ 
-    shared_str section = info.section;
-    if (!pSettings->section_exist(section))
+void CUIitemContainerCellOffer::PrepareCell(const SArtefactInfo& info)
+{
+    if (!pSettings->section_exist(info.section))
         return;
 
-    shared_str tex_name = pSettings->r_string(section, "icon_name");
-    m_item_info= &info;
+    m_item_info = info;
+    m_has_item = true;
+
+    shared_str tex_name = pSettings->r_string(info.section, "icon_name");
+    Rank rank = ParseRank(pSettings->r_string(info.section, "item_rank"));
+    u32 color = GetRankColor(rank);
+
     UI_item_icon.InitTexture(tex_name.c_str());
     UI_item_icon.Show(true);
+    UI_color_back.Show(true);
+    UI_corner.Show(true);
+
+    UI_color_back.SetColor(subst_alpha(color, 25));
+    UI_corner.SetColor(color);
 }
 
 void CUIitemContainerCellOffer::OnBtn(CUIWindow* w, void* d) { GetParent()->SendMessage(this, CONTAINER_INFO_OFFER_CELL_CLICK); }

@@ -240,7 +240,11 @@ void CUIInventoryWnd::Init()
         uiXml.SetLocalRoot(stored_root);
     }
 
-    //#+#del
+   // #+#del
+    AttachChild(&UI_small_info_box);
+    UI_small_info_box.Init();
+    //UI_small_info_box.Hide();
+    
     m_test_wnd = xr_new<CUIItemContainerInfo>();
     AttachChild(m_test_wnd);
         

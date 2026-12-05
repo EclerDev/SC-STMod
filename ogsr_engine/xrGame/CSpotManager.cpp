@@ -9,6 +9,8 @@
 #include "alife_object_registry.h"
 #include <algorithm>
 #include "HUDIcons.h"
+#include "actor.h"
+#include "game_object_space.h"
 
 CSpotManager g_CSpotManager;
 
@@ -38,8 +40,21 @@ void CSpotManager::LoadConfig()
         data.position = section->r_fvector3("position");
         data.radius = section->r_float("radius");
         data.maximum_npc = section->r_u32("maximum_npc");
-        data.npc_section = section->r_string("npc_section");
         data.reload_time = section->r_u32("reload_time");
+
+        const LPCSTR npc_sections = section->r_string("npc_section");
+        const auto& npc_data = pSettings->r_section(npc_sections);
+
+        for (const auto& item : npc_data.Data)
+        {
+            const shared_str& npc_name = item.first;
+            const u32 count = atoi(item.second.c_str());
+
+            for (u32 i = 0; i != count; ++i)
+                data.npc_section.push_back(npc_name);
+
+        }
+
 
         const u32 id = section->r_u32("id");
 
@@ -115,8 +130,8 @@ void CSpotManager::OnLevelLoaded()
             hud_icons.CreateCUIStatic(IconStaticClass::eSpot, IconStaticType::eSpotZombie, id, data.position);
         }
     }
-
-    Msg("CSpotManager::OnLevelLoaded: %s", m_current_level.c_str());
+    RebuildNpcRegistry();
+    //Msg("CSpotManager::OnLevelLoaded: %s", m_current_level.c_str());
 }
 
 void CSpotManager::OnLoadGame() 
@@ -130,8 +145,42 @@ void CSpotManager::OnLoadGame()
 void CSpotManager::OnLevelChange()
 {
     m_enabled = false;
-    Msg("CSpotManager::OnLevelChange");
+    //Msg("CSpotManager::OnLevelChange");
 }
+
+//#+# вынес в отдельную функцию, потому что вообще-то оно бы где-то в уишке должно быть, но пока не знаю как сформировать
+#include "HUDManager.h"
+#include "ui/UIStatic.h"
+void UIShowNpcsValue(SSpotData data)
+{
+    u32 alive_npc = data.npcs.size();
+    u32 max_npc = data.maximum_npc;
+
+    auto* cstm_st = HUD().GetUI()->UIGame()->GetCustomStatic("sc_cstm_npc_value");
+    if (!cstm_st)
+        cstm_st =  HUD().GetUI()->UIGame()->AddCustomStatic("sc_cstm_npc_value", true);
+    
+
+    std::string str;
+    str += "Alive npc ";
+    str += std::to_string(alive_npc);
+    str += " : Max npc ";
+    str += std::to_string(max_npc);
+
+    cstm_st->wnd()->SetText(str.c_str());
+    cstm_st->wnd()->Show(true);
+}
+
+void UIHideNpcsValue()
+{
+    auto* cstm_st = HUD().GetUI()->UIGame()->GetCustomStatic("sc_cstm_npc_value");
+    if (!cstm_st)
+        return;
+
+    cstm_st->wnd()->Show(false);
+}
+
+
 
 const u32 CombatSpotKD = 1000;
 
@@ -186,10 +235,18 @@ void CSpotManager::Update()
             continue;
         }
 
+        if (distance_sqr <= 8)
+            UIShowNpcsValue(data);
+        else
+            UIHideNpcsValue();
+
+
         if (data.spot_state == SpotState::eOffline)
         {
             if (distance_sqr <= 12)
                 SetSpotState(id, SpotState::eOnline);
+
+
         }
         else if (data.spot_state == SpotState::eOnline)
         {
@@ -217,14 +274,25 @@ void CSpotManager::MakeSpotAlive(u32 id, SSpotData* data)
 
     data->npcs.clear();
 
+
+
     for (u32 i = 0; i < data->maximum_npc; ++i)
     {
-        const shared_str npc_section = data->npc_section;
+
+        const shared_str npc_section = data->npc_section[i].c_str();
+        
+        //На случай если недосчитали в векторе количество нпс
+        if (!pSettings->section_exist(npc_section))
+        {
+           Msg("CSpotManager::MakeSpotAlive: Spot %u. Not found npc section %s ", id, npc_section);
+            continue;
+        }
+
+
         Fvector pos = data->position;
 
         pos.x = pos.x + CRandom().randF(-10.f, 10.f);
         pos.z = pos.z + CRandom().randF(-10.f, 10.f);
-
 
         CSE_Abstract* npc = SpawnNPC(npc_section, pos);
         if (!npc || npc->ID == u16(-1))
@@ -240,7 +308,7 @@ void CSpotManager::MakeSpotAlive(u32 id, SSpotData* data)
        m_npcs.emplace(npc->ID, id);
     }
 
-    Msg("CSpotManager::MakeSpotAlive: Spot %u, NPCs %u/%u", id, data->npcs.size(), data->maximum_npc);
+    //Msg("CSpotManager::MakeSpotAlive: Spot %u, NPCs %u/%u", id, data->npcs.size(), data->maximum_npc);
 
 }
 
@@ -253,6 +321,9 @@ void CSpotManager::MakeSpotNonExist(u32 id, SSpotData* data)
 
     data->npcs.clear();
     data->cd_time = 0;
+
+    if (g_actor)
+        g_actor->callback(GameObject::eOnActorCleanSpot)(data->section.c_str());
 }
 
 void CSpotManager::SetSpotState(u32 id, SpotState state)
@@ -267,12 +338,16 @@ void CSpotManager::SetSpotStatus(u32 id, SpotStatus status)
     data->spot_status = status;
 }
 
-void CSpotManager::OnNpcDeath(u32 npc_id)
+void CSpotManager::OnNpcDeath(u16 npc_id)
 {
     auto it = m_npcs.find(npc_id);
 
     if (it == m_npcs.end())
+    {
+        Msg("CSpotManager::OnNpcDeath: npc with id %u was not founded", npc_id);
         return;
+    }
+        
 
     const u32 spot_id = it->second;
     SSpotData* spot_data = GetSpot(spot_id);
@@ -289,7 +364,7 @@ void CSpotManager::OnNpcDeath(u32 npc_id)
 
 void CSpotManager::ClearRuntimeData() 
 { 
-    Msg("CSpotManager::ClearRunTimeData: Resetting %u spots", m_spots.size()); 
+    //Msg("CSpotManager::ClearRunTimeData: Resetting %u spots", m_spots.size()); 
     for (auto& [id, data] : m_spots)
     {
         data.spot_state = SpotState::eNone;
@@ -315,7 +390,7 @@ SSpotData* CSpotManager::GetSpot(u32 id)
 
 void CSpotManager::load(IReader& reader)
 {
-    Msg("CSpotManager::Load: Start. this=%p, spots=%u", this, m_spots.size());
+    //Msg("CSpotManager::Load: Start. this=%p, spots=%u", this, m_spots.size());
 
     // Сбрасываем runtime-данные, но не конфигурацию и текущую локацию.
     for (auto& [id, data] : m_spots)
@@ -433,18 +508,18 @@ void CSpotManager::load(IReader& reader)
             npc_data.section = npc_section;
             npc_data.id = npc_id;
 
-            it->second.npcs.push_back(std::move(npc_data));
+            it->second.npcs.push_back(npc_data);
         }
     }
 
     chunk->close();
 
-    Msg("CSpotManager::Load: Loaded %u spots and %u NPCs", loaded_spots, loaded_npcs);
+    //Msg("CSpotManager::Load: Loaded %u spots and %u NPCs", loaded_spots, loaded_npcs);
 }
 
 void CSpotManager::save(IWriter& writer)
 {
-    Msg("CSpotManager::Save: this=%p, spots=%u", this, m_spots.size());
+    //Msg("CSpotManager::Save: this=%p, spots=%u", this, m_spots.size());
 
     writer.open_chunk(SPOT_MANAGER_CHUNK_DATA);
 
@@ -476,7 +551,7 @@ void CSpotManager::save(IWriter& writer)
 
     writer.close_chunk();
 
-    Msg("CSpotManager::Save: Saved %u spots and %u NPCs", saved_spots, saved_npcs);
+    //Msg("CSpotManager::Save: Saved %u spots and %u NPCs", saved_spots, saved_npcs);
 }
 
 

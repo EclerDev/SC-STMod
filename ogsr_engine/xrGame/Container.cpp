@@ -48,7 +48,12 @@ void CSCItemContainer::Load(LPCSTR section)
     m_fEffective = pSettings->r_float(section, "container_effective");
 
     if (pSettings->r_string(section, "infection_defence"))
-        item_infection.LoadInfection(section, pSettings);
+        item_infection.LoadInfection(pSettings->r_string(section, "infection_defence"), pSettings);
+
+    if (pSettings->r_string(section, "bag_add_params"))
+        item_char.LoadChar(pSettings->r_string(section, "bag_add_params"), pSettings);
+
+
 }
 
 BOOL CSCItemContainer::net_Spawn(CSE_Abstract* DC) 
@@ -234,15 +239,23 @@ bool CSCArtefactContainer::PutItem(SArtefactInfo art_info)
 
     SArtefactInfo info;
     info.section = art_info.section;
+    info.artefact_power = art_info.artefact_power;
+    info.artefact_upgrade = art_info.artefact_upgrade;
+    info.artefact_cond = art_info.artefact_cond;
 
     m_artefacts.push_back(info);
 
-    auto obj = Level().Objects.net_Find(art_info.obj_id);
 
+   
 
-    obj->getDestroy();
+    auto cli_obj = smart_cast<CGameObject*>(Level().Objects.net_Find(art_info.obj_id));
+    cli_obj->DestroyObject();
+
     return true;
 }
+
+#include "ai_space_inline.h"
+#include "ai_object_location.h"
 
 bool CSCArtefactContainer::RemoveItem(SArtefactInfo art_info)
 {
@@ -252,14 +265,25 @@ bool CSCArtefactContainer::RemoveItem(SArtefactInfo art_info)
     {
         if (it->section == item_section)
         {
-            CActor* actor = Actor();
-            u32 lv_id = ai().level_graph().vertex_id(actor->Position());
-            u32 gv_id = ai().cross_table().vertex(lv_id).game_vertex_id();
-
-
             auto tpGame = smart_cast<game_sv_Single*>(Level().Server->game);
-            tpGame->alife().spawn_item(it->section.c_str(), actor->Position(), lv_id, gv_id, actor->ID());
 
+            NET_Packet packet;
+            packet.w_begin(M_SPAWN);
+            packet.w_stringZ(item_section.c_str());
+
+            CSE_Abstract* item =
+                tpGame->alife().spawn_item(item_section.c_str(), Actor()->Position(), Actor()->ai_location().level_vertex_id(), Actor()->ai_location().game_vertex_id(), 0, false);
+            item->Spawn_Write(packet, FALSE);
+            tpGame->alife().server().FreeID(item->ID, 0);
+            F_entity_Destroy(item);
+
+            ClientID clientID;
+            clientID.set(0xffff);
+
+            u16 dummy;
+            packet.r_begin(dummy);
+            VERIFY(dummy == M_SPAWN);
+            tpGame->alife().server().Process_spawn(packet, clientID);
 
             m_artefacts.erase(it);
             return true;

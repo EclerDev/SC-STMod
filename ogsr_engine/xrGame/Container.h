@@ -50,6 +50,7 @@ protected:
     int m_afSlots;
     float m_fInsideDefence;
     float m_fEffective;
+    //Пока что будем просто текстом писать тип контейнера. Имеет ли оно вообще сейчас какой-то смысл?
 
     // Защита от отдельных заражений
     CItemInfection item_infection;

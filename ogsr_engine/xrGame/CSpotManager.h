@@ -43,7 +43,7 @@ struct SSpotData
     SpotStatus spot_status = SpotStatus::eNormal;
 
     u32 maximum_npc;
-    shared_str npc_section;
+    xr_vector<shared_str> npc_section;
     xr_vector<SSpotNpcData> npcs;
 
 };
@@ -79,7 +79,7 @@ public:
     void save(IWriter& writer);
     void load(IReader& reader);
 
-    void OnNpcDeath(u32 id);
+    void OnNpcDeath(u16 id);
 
 private:
     xr_map<u32, SSpotData> m_spots;

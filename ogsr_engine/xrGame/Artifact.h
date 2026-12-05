@@ -145,6 +145,11 @@ public:
     void SwitchAfParticles(bool bOn);
     IC u8 GetAfRank() const { return m_af_rank; }
 
+//#+#
+public:
+    float m_artefact_power;
+    u8 m_artefact_upgrade;
+
     DECLARE_SCRIPT_REGISTER_FUNCTION
 };
 add_to_type_list(CArtefact)

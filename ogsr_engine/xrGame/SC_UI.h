@@ -7,10 +7,44 @@
 
 enum EItemInfoGroup
 {
+    //Общая информация осмотра
     EItemInfoCommonGroup,
+    //Инфо о контейнере в осмотре
     EItemInfoContainerGroup,
+    //Инфа о заражениях в осмотре
     EItemInfoContainerInfectionGroup,
+    //инфа о характеристиках в осмотре
     EItemInfoContainerCharGroup,
+    //описание предмета в осмотре
+    EItemInfoDescriptionGroup,
+    //инфа об артефактах в осмотре
+    EItemInfoArtefactGroup,
+
+    // используется ли в крафтах
+    eInfoCrafting,
+    // способ получения
+    eInfoHowGet,
+    // цена предмета
+    eInfoPrice,
+    // сабкласс
+    eInfoSubclass,
+    // description
+    eInfoDescription,
+    // данные контейнера
+    eInfoContCommon,
+    eInfoContInfection,
+    eInfoContFinalChar,
+    eInfoContArts,
+    // данные артефакта
+    eInfoArtRare,
+    eInfoArtCommon,
+    eInfoArtChars,
+    //общие характеристики предмета
+    eInfoChars,
+    eWeaponChars,
+    eOutFitChars,
+    eAttachChars,
+
     EItemInfoGroupMax
 };
 
@@ -21,6 +55,7 @@ enum EItemCommonInfo
     EItemInfoCommonClass,
     EItemInfoCommonOwner,
     EItemInfoCommonWeight,
+    EItemInfoCommonIsPersonal,
     EItemCommonInfoMax
 };
 
@@ -33,6 +68,11 @@ enum EItemInfoContainer
     EItemInfoContainerMax
 };
 
+enum EItemInfoArtefacts : u8
+{
+    EItemInfoArtefactsArtefactText,
+    EItemInfoArtefactsItem
+};
 
 enum EInfection
 {
@@ -152,12 +192,13 @@ public:
 
     void SetNameColor(u32 color);
     void SetValueColor(u32 color);
+    void SetBackColor(u32 color);
 
     void EnableHighlight() { m_highlight = true; };
     void DisableHighlight() { m_highlight = false; };
 
     void SetHightLightColor(u32 color);
-
+    void AdjsutHeight();
 
 private:
     CUIStatic* m_name = nullptr;
@@ -181,6 +222,7 @@ public:
     virtual ~CUIItemInfoSeparator() = default;
 
     void Init(CUIXml& xml, LPCSTR path, int index = 0);
+    void SetSeparatorColor(u32 color) { m_line->SetColor(color); };
 
     void CentrilizeLine();
 
@@ -205,23 +247,40 @@ private:
 };
 
 
-template <typename Tkey>
 class CUIItemInfoGroup : public CUIWindow
 {
+    ;
     using inherited = CUIWindow;
 
-
-
-public:
+public: 
     CUIItemInfoGroup() = default;
     virtual ~CUIItemInfoGroup() { ClearAllRows(); };
+
+
     void Init(CUIXml& xml, LPCSTR path, int index)
     {
         CUIXmlInit xml_init;
         xml_init.InitWindow(xml, path, index, this);
-    };
+    }
+    
+    CUIItemInfoRow* AddRow(CUIXml& xml, LPCSTR path) 
+    {
+        auto* wnd = xr_new<CUIItemInfoRow>();
+        wnd->SetAutoDelete(true);
 
-    CUIItemInfoRow* AddRow(CUIXml& xml, LPCSTR path, Tkey type, LPCSTR name, LPCSTR value) 
+        wnd->Init(xml, path);
+
+        wnd->SetWndPos(Fvector2(0.0f, m_next_y));
+
+        AttachChild(wnd);
+
+        m_next_y += wnd->GetWndSize().y + 2.0f;
+        SetWndSize(Fvector2(GetWndSize().x, m_next_y));
+
+        m_elements.push_back(wnd);
+        return wnd;
+    };
+    CUIItemInfoRow* AddRow(CUIXml& xml, LPCSTR path, LPCSTR name, LPCSTR value)
     {
         auto* wnd = xr_new<CUIItemInfoRow>();
         wnd->SetAutoDelete(true);
@@ -239,12 +298,9 @@ public:
 
         m_elements.push_back(wnd);
 
-        R_ASSERT(m_elements_map.find(type) == m_elements_map.end());
-        m_elements_map.insert(std::make_pair(type, wnd));
-
         return wnd;
     };
-    CUIItemInfoSeparator* AddSeparator(CUIXml& xml, LPCSTR path, bool centr) 
+    CUIItemInfoSeparator* AddSeparator(CUIXml& xml, LPCSTR path, bool centr)
     {
         auto* wnd = xr_new<CUIItemInfoSeparator>();
         wnd->SetAutoDelete(true);
@@ -265,39 +321,6 @@ public:
 
         return wnd;
     };
-    CUIItemInfoRow* GetRow(Tkey type) 
-    { 
-        auto it = m_elements_map.find(type);
-        return it != m_elements_map.end() ? it->second : nullptr;
-    };
-
-    const int GetGroupSize() const { return m_elements.size(); };
-
-    void ShowRow(Tkey type, bool show)
-        {
-            if (auto* row = GetRow(type))
-            {
-                row->Show(show);
-                RecalculateLayout();
-            }
-        }
-
-    void RemoveRow(Tkey type)
-    {
-        auto it = m_elements_map.find(type);
-        if (it == m_elements_map.end())
-            return;
-
-        CUIItemInfoRow* row = it->second;
-
-        m_elements_map.erase(it);
-        m_elements.erase(std::remove(m_elements.begin(), m_elements.end(), row), m_elements.end());
-
-        DetachChild(row);
-
-        RecalculateLayout();
-    }
-
     void ClearAllRows()
     {
         for (auto& element : m_elements)
@@ -305,38 +328,30 @@ public:
             DetachChild(element);
         }
         m_elements.clear();
-        m_elements_map.clear();
         m_next_y = 0.0f;
         SetWndSize(Fvector2(GetWndSize().x, 0.0f));
     }
-
-private:
-
     void RecalculateLayout()
+    {
+        m_next_y = 0.0f;
+
+        for (auto* element : m_elements)
         {
-            m_next_y = 0.0f;
+            if (!element->IsShown())
+                continue;
 
-            for (auto* element : m_elements)
-            {
-                if (!element->IsShown())
-                    continue;
-
-                element->SetWndPos(Fvector2(0.0f, m_next_y));
-                m_next_y += element->GetWndSize().y + 2.0f;
-            }
-
-            SetWndSize(Fvector2(GetWndSize().x, m_next_y));
+            element->SetWndPos(Fvector2(0.0f, m_next_y));
+            m_next_y += element->GetWndSize().y + 2.0f;
         }
 
+        SetWndSize(Fvector2(GetWndSize().x, m_next_y));
+    }
+    const int GetGroupSize() const { return m_elements.size(); };
+
+private:
     xr_vector<CUIWindow*> m_elements;
-    xr_map<Tkey, CUIItemInfoRow*> m_elements_map;
     float m_next_y = 0.0f;
 };
-
-using CUIItemInfoCommonGroup = CUIItemInfoGroup<EItemCommonInfo>;
-using CUIIteminfoContainerGroup = CUIItemInfoGroup<EItemInfoContainer>;
-using CUIItemInfoInfectionGroup = CUIItemInfoGroup<EInfection>;
-using CUIItemInfoCharGroup = CUIItemInfoGroup<EItemChar>;
 
 
 class CUIItemInfoMainGroup
@@ -351,8 +366,6 @@ public:
             auto it = m_groups.find(group);
             return it != m_groups.end() ? it->second : nullptr;
         }
-
-
 
 private:
     xr_map<EItemInfoGroup, CUIWindow*> m_groups;

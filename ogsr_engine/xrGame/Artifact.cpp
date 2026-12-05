@@ -119,6 +119,10 @@ void CArtefact::Load(LPCSTR section)
     }
     m_bCanSpawnZone = !!pSettings->line_exist("artefact_spawn_zones", section);
     m_af_rank = READ_IF_EXISTS(pSettings, r_u8, section, "af_rank", 0);
+
+    //#+#
+    m_artefact_power = Random.randF(175.f);
+    m_artefact_upgrade = static_cast<u8>(Random.randI(15));
 }
 
 BOOL CArtefact::net_Spawn(CSE_Abstract* DC)

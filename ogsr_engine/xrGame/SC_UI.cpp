@@ -61,6 +61,8 @@ void CItemInfection::LoadInfection(LPCSTR section, CInifile* ini)
 {
     R_ASSERT2(ini->section_exist(section), section);
 
+    Msg(section);
+
     for (u32 i = EInfection::ERadiation_inf; i < EInfectionMax; ++i)
     {
         if (ini->line_exist(section, _imm_infection_sections[i]))
@@ -116,25 +118,64 @@ void CUIItemInfoRow::Init(CUIXml& xml, LPCSTR path, int index)
 
     m_name = xr_new<CUIStatic>();
     m_name->SetAutoDelete(true);
+    m_name->SetTextComplexMode(true);
     AttachChild(m_name);
     xml_init.InitStatic(xml, "name", 0, m_name);
 
     m_value = xr_new<CUIStatic>();
     m_value->SetAutoDelete(true);
+    m_value->SetTextComplexMode(true);
     AttachChild(m_value);
     xml_init.InitStatic(xml, "value", 0, m_value);
 
+    m_back = xr_new<CUIStatic>();
+    m_back->SetAutoDelete(true);
+    AttachChild(m_back);
+    xml_init.InitStatic(xml, "background", 0, m_back);
     xml.SetLocalRoot(stored_root);
 }
 
-void CUIItemInfoRow::SetName(LPCSTR name) { m_name->SetText(name); }
+void CUIItemInfoRow::SetName(LPCSTR name)
+{
+    m_name->SetText(name);
+    AdjsutHeight();
+}
 void CUIItemInfoRow::SetNameColor(u32 color) { m_name->SetTextColor(color); }
-void CUIItemInfoRow::SetValue(LPCSTR value) { m_value->SetText(value); }
+void CUIItemInfoRow::SetValue(LPCSTR value)
+{
+    m_value->SetText(value);
+    AdjsutHeight();
+}
 void CUIItemInfoRow::SetValueColor(u32 color) { m_value->SetTextColor(color); }
+void CUIItemInfoRow::SetBackColor(u32 color) { m_back->SetColor(color); }
 void CUIItemInfoRow::SetHightLightColor(u32 color) { highlight_color = color; }
+void CUIItemInfoRow::AdjsutHeight()
+{
+    m_name->AdjustHeightToText();
+    m_value->AdjustHeightToText();
+
+    Fvector2 larger_size = m_name->GetWndSize();
+    if (m_value->GetWndSize().y > larger_size.y)
+        larger_size = m_value->GetWndSize();
+    
+    m_back->SetWndSize(m_back->GetWndSize().x, larger_size.y);
+    SetWndSize(GetWndSize().x, larger_size.y);
+};
+
 
 // Линия разделитель 
 ////////////////////////////////////////////////
+
+void CUIItemInfoSeparator::Init(CUIXml& xml, LPCSTR path, int index) 
+{
+    CUIXmlInit xml_init;
+
+    m_line = xr_new<CUIStatic>();
+    m_line->SetAutoDelete(true);
+    AttachChild(m_line);
+    xml_init.InitStatic(xml, path, index, m_line);
+}
+
 void CUIItemInfoSeparator::CentrilizeLine() 
 { 
     Fvector2 wnd_size = GetWndSize();

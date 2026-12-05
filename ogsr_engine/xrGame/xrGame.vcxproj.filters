@@ -2122,6 +2122,9 @@
     <Filter Include="AI\AScript\ScriptClasses\UI\Common\SC_Ui\SC_UI_VIEW_ITEM">
       <UniqueIdentifier>{9abcba07-dedb-4011-a3e8-9efdbd217672}</UniqueIdentifier>
     </Filter>
+    <Filter Include="AI\AScript\ScriptClasses\UI\Common\SC_Ui\SC_UI_SmallInfo">
+      <UniqueIdentifier>{4cb42feb-e177-44ee-8fb8-fe6b7315419a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="mt_config.h">
@@ -6111,6 +6114,15 @@
     <ClInclude Include="SSCArtefactInfo.h">
       <Filter>Core\Client\Objects\items &amp; weapons\Containers</Filter>
     </ClInclude>
+    <ClInclude Include="SC_UI_SmallInfoBox.h">
+      <Filter>AI\AScript\ScriptClasses\UI\Common\SC_Ui\SC_UI_SmallInfo</Filter>
+    </ClInclude>
+    <ClInclude Include="SC_UI_Utils.h">
+      <Filter>AI\AScript\ScriptClasses\UI\Common\SC_Ui</Filter>
+    </ClInclude>
+    <ClInclude Include="SC_Objects_space.h">
+      <Filter>Core\Client\Objects\items &amp; weapons</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="damage_manager.cpp">
@@ -8948,6 +8960,9 @@
     </ClCompile>
     <ClCompile Include="SCUIViewItem.cpp">
       <Filter>AI\AScript\ScriptClasses\UI\Common\SC_Ui\SC_UI_VIEW_ITEM</Filter>
+    </ClCompile>
+    <ClCompile Include="SC_UI_SmallInfoBox.cpp">
+      <Filter>AI\AScript\ScriptClasses\UI\Common\SC_Ui\SC_UI_SmallInfo</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

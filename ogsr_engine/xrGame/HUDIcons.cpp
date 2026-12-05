@@ -96,6 +96,7 @@ void CHUDIcons::CreateCUIStatic(IconStaticClass static_class, IconStaticType sta
     IconInfo icon_info;
     icon_info.w_position = w_pos.add(Fvector(0.f, 5.f, 0.f));
     icon_info.ui_static = ui_static;
+    icon_info.max_distance = 200.f;
 
     cstm_info->m_icons_statics.emplace(pos_id, icon_info);
     cstm_static->wnd()->AttachChild(ui_static);

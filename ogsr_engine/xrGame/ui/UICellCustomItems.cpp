@@ -11,6 +11,9 @@
 #include "UIInventoryWnd.h"
 #include "UICursor.h"
 
+//#+#
+#include "SC_UI_SmallInfoBox.h"
+
 #define INV_GRID_WIDTHF 50.0f
 #define INV_GRID_HEIGHTF 50.0f
 
@@ -67,6 +70,9 @@ void CUIInventoryCellItem::OnFocusReceive()
     {
         InvWnd->HideSlotsHighlight();
         InvWnd->ShowSlotsHighlight(object());
+
+        InvWnd->UI_small_info_box.ShowByItem(object());
+        InvWnd->UI_small_info_box.BringAllToTop();
     }
 
     inherited::OnFocusReceive();
@@ -75,6 +81,7 @@ void CUIInventoryCellItem::OnFocusReceive()
     {
         auto script_obj = object()->object().lua_game_object();
         g_actor->callback(GameObject::eCellItemFocus)(script_obj);
+
     }
 }
 
@@ -87,6 +94,9 @@ void CUIInventoryCellItem::OnFocusLost()
         auto CellPos = this->m_pParentList->m_container->PickCell(GetUICursor()->GetCursorPosition());
         if (!this->m_pParentList->m_container->ValidCell(CellPos) || this->m_pParentList->m_container->GetCellAt(CellPos).Empty())
             InvWnd->HideSlotsHighlight();
+
+
+        InvWnd->UI_small_info_box.Hide();
     }
 
     inherited::OnFocusLost();
@@ -95,6 +105,7 @@ void CUIInventoryCellItem::OnFocusLost()
     {
         auto script_obj = object()->object().lua_game_object();
         g_actor->callback(GameObject::eCellItemFocusLost)(script_obj);
+        
     }
 }
 
